@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Beta News</title><id>urn:beta</id><updated>2026-12-08T10:00:00Z</updated>
+<entry><title>Acme Robotics lands $12 million Series A</title><id>urn:1</id>
+<link rel="alternate" href="https://beta.example.org/news/acme-series-a"/>
+<updated>2026-12-08T10:00:00Z</updated>
+<summary>Warehouse automation startup Acme Robotics closed a $12 million Series A.</summary>
+<content type="html">&lt;p&gt;Warehouse automation startup Acme Robotics closed a $12 million Series A led by Northwind Ventures, the company said on Tuesday.&lt;/p&gt;</content></entry>
+<entry><title>Gamma Systems opens roles in Berlin and Lisbon</title><id>urn:2</id>
+<link rel="alternate" href="https://beta.example.org/news/gamma-roles"/>
+<updated>2026-12-06T08:00:00Z</updated><summary></summary></entry>
+<entry><title>Delta Bio spins out from university lab</title><id>https://beta.example.org/news/delta-bio</id>
+<updated>2026-12-05T08:00:00Z</updated><summary>Delta Bio is a new company.</summary></entry>
+</feed>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel><title>Alpha Tech</title><link>https://alpha.example.com/</link><description>Alpha</description>
+<item><title>Acme Robotics raises $12M Series A</title>
+<link>https://www.alpha.example.com/2026/12/08/acme-raises/?utm_source=rss&amp;utm_medium=feed&amp;fbclid=abc</link>
+<pubDate>Tue, 08 Dec 2026 14:00:00 +0000</pubDate>
+<description>&lt;p&gt;Acme Robotics raised a Series A.&lt;/p&gt;</description>
+<content:encoded><![CDATA[<p>Acme Robotics, a San Francisco startup building warehouse automation software, said on Tuesday that it has raised $12 million in a Series A round led by Northwind Ventures.</p><p>The company plans to use the new capital to double its engineering team and expand pilots with three national logistics providers over the next two quarters.</p><p>Founded in 2024 by two former Amazon operations engineers, Acme says its platform reduces picking errors by roughly a third in early customer deployments.</p><p>Existing investors including Harbor Capital also participated in the round, according to a company statement released alongside the announcement.</p><p>The post Acme Robotics raises $12M appeared first on Alpha Tech.</p>]]></content:encoded></item>
+<item><title>Beta Labs hires former Google VP as CTO</title>
+<link>https://alpha.example.com/2026/12/07/beta-hires</link>
+<pubDate>Mon, 07 Dec 2026 09:30:00 +0000</pubDate>
+<description>Beta Labs has appointed a new CTO. Read more</description></item>
+<item><title>Gamma Systems is hiring as it nears launch</title>
+<link>https://alpha.example.com/stories/gamma-hiring</link>
+<description>Gamma Systems is hiring engineers.</description></item>
+<item><title>Broken link item</title><link>not a url</link><pubDate>Mon, 07 Dec 2026 09:30:00 +0000</pubDate><description>x</description></item>
+<item><link>https://alpha.example.com/2026/12/05/no-title</link><pubDate>Sat, 05 Dec 2026 09:30:00 +0000</pubDate><description>No title here</description></item>
+<item><title>No link item</title><description>Nothing to link</description></item>
+<item><title>Acme Robotics raises $12M Series A</title>
+<link>http://alpha.example.com/2026/12/08/acme-raises</link>
+<pubDate>Tue, 08 Dec 2026 14:05:00 +0000</pubDate><description>Duplicate with different URL form.</description></item>
+</channel></rss>

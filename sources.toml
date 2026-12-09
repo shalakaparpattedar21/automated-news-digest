@@ -1,0 +1,28 @@
+# Source list. Add/remove sources here; no code change needed.
+# type = "rss" covers RSS 2.0 and Atom (feedparser handles both).
+
+[[sources]]
+name = "TechCrunch Startups"
+type = "rss"
+url = "https://techcrunch.com/category/startups/feed/"
+max_items = 25
+
+[[sources]]
+name = "Crunchbase News"
+type = "rss"
+url = "https://news.crunchbase.com/feed/"
+max_items = 25
+
+[[sources]]
+name = "EU-Startups"
+type = "rss"
+url = "https://www.eu-startups.com/feed/"
+max_items = 25
+
+[[sources]]
+name = "Y Combinator Blog"
+type = "html"
+url = "https://www.ycombinator.com/blog"
+link_selector = "a[href]"
+link_pattern = "^https://www\\.ycombinator\\.com/blog/[^/]+/?$"
+max_items = 10

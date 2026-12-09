@@ -1,0 +1,251 @@
+{
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpu_count": 2,
+    "rapidfuzz": "3.14.7",
+    "seed": 42,
+    "repeats": 3,
+    "settings": {
+      "title_threshold": 85.0,
+      "borderline_low": 75.0,
+      "lead_threshold": 70.0,
+      "merge_min_score": 70.0,
+      "entity_overlap_min": 0.6,
+      "time_window_hours": 72.0,
+      "max_posting_size": 50,
+      "min_shared_tokens": 2
+    }
+  },
+  "results": [
+    {
+      "n_articles": 100,
+      "unique_articles": 93,
+      "true_story_pairs": 60,
+      "url_normalization_s": 0.0007,
+      "optimized": {
+        "total_s_median": 0.0053,
+        "total_s_all": [
+          0.0059,
+          0.0052,
+          0.0053
+        ],
+        "stages_s": {
+          "exact": 0.0001,
+          "features": 0.0027,
+          "scoring": 0.0015,
+          "clustering": 0.001
+        },
+        "candidate_pairs": 247,
+        "pairs_evaluated": 247,
+        "fuzzy_comparisons": 60,
+        "lead_comparisons": 5,
+        "merges_blocked_by_guard": 0,
+        "clusters": 59,
+        "peak_mem_mb": 0.37,
+        "accuracy": {
+          "precision": 1.0,
+          "recall": 0.6833,
+          "tp": 41,
+          "fp": 0,
+          "fn": 19
+        }
+      },
+      "naive": {
+        "total_s": 0.0093,
+        "candidate_pairs": 4278,
+        "pairs_evaluated": 4278,
+        "fuzzy_comparisons": 60,
+        "lead_comparisons": 5,
+        "merges_blocked_by_guard": 0,
+        "clusters": 59,
+        "peak_mem_mb": 0.38,
+        "accuracy": {
+          "precision": 1.0,
+          "recall": 0.6833,
+          "tp": 41,
+          "fp": 0,
+          "fn": 19
+        }
+      },
+      "blocking_vs_naive": {
+        "pairs_found_by_naive_missed_by_blocking": 0,
+        "pairs_found_only_by_blocking": 0,
+        "speedup_x": 1.7,
+        "candidate_pair_reduction_x": 17.3
+      }
+    },
+    {
+      "n_articles": 500,
+      "unique_articles": 465,
+      "true_story_pairs": 319,
+      "url_normalization_s": 0.004,
+      "optimized": {
+        "total_s_median": 0.0359,
+        "total_s_all": [
+          0.0369,
+          0.0355,
+          0.0359
+        ],
+        "stages_s": {
+          "exact": 0.0005,
+          "features": 0.0134,
+          "scoring": 0.0166,
+          "clustering": 0.005
+        },
+        "candidate_pairs": 2804,
+        "pairs_evaluated": 2806,
+        "fuzzy_comparisons": 314,
+        "lead_comparisons": 19,
+        "merges_blocked_by_guard": 2,
+        "clusters": 293,
+        "peak_mem_mb": 1.94,
+        "accuracy": {
+          "precision": 1.0,
+          "recall": 0.7241,
+          "tp": 231,
+          "fp": 0,
+          "fn": 88
+        }
+      },
+      "naive": {
+        "total_s": 0.1681,
+        "candidate_pairs": 107880,
+        "pairs_evaluated": 107881,
+        "fuzzy_comparisons": 320,
+        "lead_comparisons": 19,
+        "merges_blocked_by_guard": 2,
+        "clusters": 291,
+        "peak_mem_mb": 1.97,
+        "accuracy": {
+          "precision": 1.0,
+          "recall": 0.7304,
+          "tp": 233,
+          "fp": 0,
+          "fn": 86
+        }
+      },
+      "blocking_vs_naive": {
+        "pairs_found_by_naive_missed_by_blocking": 2,
+        "pairs_found_only_by_blocking": 0,
+        "speedup_x": 4.7,
+        "candidate_pair_reduction_x": 38.5
+      }
+    },
+    {
+      "n_articles": 1000,
+      "unique_articles": 930,
+      "true_story_pairs": 628,
+      "url_normalization_s": 0.0085,
+      "optimized": {
+        "total_s_median": 0.0756,
+        "total_s_all": [
+          0.0822,
+          0.0756,
+          0.0727
+        ],
+        "stages_s": {
+          "exact": 0.0015,
+          "features": 0.026,
+          "scoring": 0.033,
+          "clustering": 0.0112
+        },
+        "candidate_pairs": 8695,
+        "pairs_evaluated": 8699,
+        "fuzzy_comparisons": 615,
+        "lead_comparisons": 40,
+        "merges_blocked_by_guard": 0,
+        "clusters": 543,
+        "peak_mem_mb": 3.95,
+        "accuracy": {
+          "precision": 1.0,
+          "recall": 0.8806,
+          "tp": 553,
+          "fp": 0,
+          "fn": 75
+        }
+      },
+      "naive": {
+        "total_s": 0.6323,
+        "candidate_pairs": 431985,
+        "pairs_evaluated": 431985,
+        "fuzzy_comparisons": 628,
+        "lead_comparisons": 40,
+        "merges_blocked_by_guard": 0,
+        "clusters": 537,
+        "peak_mem_mb": 3.99,
+        "accuracy": {
+          "precision": 1.0,
+          "recall": 0.8981,
+          "tp": 564,
+          "fp": 0,
+          "fn": 64
+        }
+      },
+      "blocking_vs_naive": {
+        "pairs_found_by_naive_missed_by_blocking": 11,
+        "pairs_found_only_by_blocking": 0,
+        "speedup_x": 8.4,
+        "candidate_pair_reduction_x": 49.7
+      }
+    },
+    {
+      "n_articles": 5000,
+      "unique_articles": 4650,
+      "true_story_pairs": 3303,
+      "url_normalization_s": 0.0426,
+      "optimized": {
+        "total_s_median": 0.275,
+        "total_s_all": [
+          0.2659,
+          0.3015,
+          0.275
+        ],
+        "stages_s": {
+          "exact": 0.0094,
+          "features": 0.1344,
+          "scoring": 0.0578,
+          "clustering": 0.0665
+        },
+        "candidate_pairs": 4968,
+        "pairs_evaluated": 4991,
+        "fuzzy_comparisons": 3261,
+        "lead_comparisons": 162,
+        "merges_blocked_by_guard": 0,
+        "clusters": 2667,
+        "peak_mem_mb": 20.42,
+        "accuracy": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "tp": 2890,
+          "fp": 0,
+          "fn": 413
+        }
+      },
+      "naive": {
+        "total_s": 15.0,
+        "candidate_pairs": 10808925,
+        "pairs_evaluated": 10808925,
+        "fuzzy_comparisons": 3312,
+        "lead_comparisons": 162,
+        "merges_blocked_by_guard": 0,
+        "clusters": 2654,
+        "peak_mem_mb": null,
+        "accuracy": {
+          "precision": 1.0,
+          "recall": 0.8822,
+          "tp": 2914,
+          "fp": 0,
+          "fn": 389
+        }
+      },
+      "blocking_vs_naive": {
+        "pairs_found_by_naive_missed_by_blocking": 24,
+        "pairs_found_only_by_blocking": 0,
+        "speedup_x": 54.5,
+        "candidate_pair_reduction_x": 2175.7
+      }
+    }
+  ]
+}

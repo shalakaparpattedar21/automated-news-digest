@@ -1,0 +1,29 @@
+# Offline demo sources: run with  python -m app.cli ingest --demo --sources examples/sources.demo.toml
+# URLs are served from tests/fixtures by a mock transport (no network). Two sources intentionally fail.
+[[sources]]
+name = "Alpha Tech"
+type = "rss"
+url = "https://alpha.example.com/feed.xml"
+
+[[sources]]
+name = "Beta News"
+type = "rss"
+url = "https://beta.example.org/atom.xml"
+fetch_full_text = false
+
+[[sources]]
+name = "Example Blog"
+type = "html"
+url = "https://blog.example.net/blog"
+link_selector = "article a[href]"
+link_pattern = "/blog/post-"
+
+[[sources]]
+name = "Always Down"
+type = "rss"
+url = "https://down.example.com/feed.xml"
+
+[[sources]]
+name = "Garbled Feed"
+type = "rss"
+url = "https://garbled.example.com/feed.xml"
