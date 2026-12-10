@@ -7,9 +7,15 @@ import json
 import sys
 from pathlib import Path
 
+from datetime import datetime, timezone
+
 from app.config import Settings, load_sources
 from app.monitoring.metrics import configure_logging
 from app.pipeline import IngestionResult, run_ingestion
+
+
+class CLIError(Exception):
+    """User-facing error: printed as one line, exit code 2, no stack trace."""
 
 
 def demo_transport():
@@ -78,6 +84,93 @@ def print_summary(res: IngestionResult) -> None:
                       f"<- {', '.join(cl.source_names)}\n")
 
 
+def load_ingestion_clusters(path: str) -> tuple[list[dict], str | None]:
+    """Read Day 1 output. Day 2 needs article text, which Day 1 only writes with `ingest --include-text`."""
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        raise CLIError(f"input file not found: {path} (run `python -m app.cli ingest --include-text` first)") from None
+    except (OSError, ValueError) as exc:
+        raise CLIError(f"cannot read {path} as JSON: {type(exc).__name__}") from None
+    clusters = data.get("clusters") if isinstance(data, dict) else None
+    if not isinstance(clusters, list):
+        raise CLIError(f"{path} has no 'clusters' list; is it a Day 1 ingestion file?")
+    arts = [a for c in clusters if isinstance(c, dict) for a in c.get("articles", []) if isinstance(a, dict)]
+    if arts and not any("clean_text" in a for a in arts) and any(a.get("text_chars", 0) > 0 for a in arts):
+        raise CLIError(f"{path} was written without article text. Re-run ingestion with --include-text "
+                       "(`python -m app.cli ingest --include-text --out ...`); extraction needs the text as evidence.")
+    run_id = data.get("run", {}).get("run_id") if isinstance(data.get("run"), dict) else None
+    return clusters, run_id
+
+
+def print_day2_summary(res) -> None:
+    out, c = sys.stdout, res.stats.counters
+    llm = res.stats.sections.get("llm", {})
+    out.write(f"\nDay 2 run {res.run_id}  ({res.stats.total_seconds:.2f}s)  ranking reference time {res.reference_time.isoformat()}\n")
+    out.write(f"Clusters: {c.get('clusters_total', 0)} | extracted: {c.get('clusters_extracted', 0)} | failed: {c.get('clusters_failed', 0)} | "
+              f"skipped: {c.get('clusters_skipped', 0)} | filtered out: {c.get('stories_filtered_out', 0)} | duplicates merged: {c.get('duplicates_merged', 0)}\n")
+    out.write(f"Stories ranked: {c.get('stories_ranked', 0)} (needs review: {c.get('stories_needs_review', 0)}, conflicts flagged: {c.get('conflicts_flagged', 0)})\n")
+    toks = f"{llm.get('input_tokens')} in / {llm.get('output_tokens')} out" if llm.get("input_tokens") is not None else "unavailable"
+    cost = llm.get("estimated_cost_usd")
+    out.write(f"LLM: {llm.get('provider')}/{llm.get('model')} requests={llm.get('requests')} retries={llm.get('retries')} "
+              f"repairs={llm.get('repair_attempts')} tokens={toks} cost={'$' + format(cost, '.4f') if cost is not None else 'unavailable'}\n")
+    for st in res.stories:
+        flag = " [REVIEW: " + ", ".join(st.review_reasons) + "]" if st.needs_review else ""
+        out.write(f"  #{st.rank:<2} {st.ranking.score:.3f} {st.category_label:<26} {st.headline or st.source_title}{flag}\n")
+    for f in res.failures:
+        out.write(f"  FAILED  {f.cluster_id} {f.canonical_title!r}: {f.stage}/{f.code}\n")
+    for f in res.skipped:
+        out.write(f"  SKIPPED {f.cluster_id} {f.canonical_title!r}: {f.code}\n")
+    for f in res.filtered_out:
+        out.write(f"  FILTERED {f['cluster_id']} {f['source_title']!r}: {f['reason']}\n")
+
+
+def run_extract(args) -> int:
+    from app.intelligence.llm_client import LLMConfig, LLMConfigError, MockLLMClient, build_llm_client
+    from app.intelligence.mock_script import scripted_handler
+    from app.intelligence.pipeline import result_to_json as day2_to_json, run_intelligence
+
+    settings = Settings.from_env()
+    configure_logging(settings.log_level)
+    clusters, ingestion_run_id = load_ingestion_clusters(args.input)
+    if args.max_clusters:
+        clusters = clusters[: args.max_clusters]
+    now = datetime.now(timezone.utc)
+    if args.now:
+        try:
+            now = datetime.fromisoformat(args.now.replace("Z", "+00:00"))
+        except ValueError:
+            raise CLIError("--now must be an ISO timestamp, e.g. 2026-12-09T08:00:00Z") from None
+    llm_cfg = None
+    if args.mock_llm:
+        try:
+            script = json.loads(Path(args.mock_llm).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise CLIError(f"cannot read mock LLM script {args.mock_llm}: {type(exc).__name__}") from None
+        client = MockLLMClient(scripted_handler(script))
+    else:
+        try:
+            llm_cfg = LLMConfig.from_env()
+        except LLMConfigError as exc:
+            raise CLIError(str(exc)) from None
+        client = build_llm_client(llm_cfg, settings.llm_timeout)
+
+    async def go():
+        async with client:
+            return await run_intelligence(clusters, settings, client, now=now, ingestion_run_id=ingestion_run_id, llm_config=llm_cfg)
+
+    try:
+        res = asyncio.run(go())
+    except ValueError as exc:  # e.g. invalid ranking weights
+        raise CLIError(str(exc)) from None
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(day2_to_json(res), indent=2, ensure_ascii=False), encoding="utf-8")
+    print_day2_summary(res)
+    sys.stdout.write(f"\nWrote {out}\n")
+    return 0 if (res.stories or res.filtered_out or not clusters) else 2
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="news-digest")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -87,7 +180,20 @@ def main(argv: list[str] | None = None) -> int:
     ing.add_argument("--include-text", action="store_true", help="include full clean_text in the JSON output")
     ing.add_argument("--demo", action="store_true", help="offline demo: serve tests/fixtures (use with examples/sources.demo.toml)")
     ing.add_argument("--max-items", type=int, help="override max_items for every source")
+    ext = sub.add_parser("extract", help="Day 2: LLM extraction, grounding, filtering and ranking of ingestion clusters")
+    ext.add_argument("--input", default="data/ingestion.json", help="Day 1 JSON written with `ingest --include-text`")
+    ext.add_argument("--out", default="data/day2.json")
+    ext.add_argument("--mock-llm", metavar="SCRIPT.json", help="offline demo: replay scripted LLM responses instead of calling a provider")
+    ext.add_argument("--now", help="ISO timestamp used as the ranking reference time (default: current time)")
+    ext.add_argument("--max-clusters", type=int, help="process only the first N clusters")
     args = p.parse_args(argv)
+
+    if args.cmd == "extract":
+        try:
+            return run_extract(args)
+        except CLIError as exc:
+            sys.stderr.write(f"error: {exc}\n")
+            return 2
 
     settings = Settings.from_env()
     configure_logging(settings.log_level)

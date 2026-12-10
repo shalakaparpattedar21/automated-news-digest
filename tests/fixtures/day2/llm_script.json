@@ -1,0 +1,298 @@
+{
+  "c_af4493279a": [
+    {
+      "json": {
+        "category": "fundraising",
+        "relevance": "high",
+        "relevance_reason": "Series A announcement by a startup",
+        "headline": "Meridian Robotics raises $12M Series A led by Northwind Ventures",
+        "source_urls": [
+          "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss",
+          "https://beta-news.example.org/2026/12/meridian-closes-series-a"
+        ],
+        "company": "Meridian Robotics",
+        "round": "Series A",
+        "amount": "$12M",
+        "investors": [
+          "Northwind Ventures",
+          "Harbor Capital"
+        ],
+        "summary": "Meridian Robotics raised $12 million in a Series A round led by Northwind Ventures.",
+        "evidence": [
+          {
+            "field": "amount",
+            "quote": "raised $12 million in a Series A round led by Northwind Ventures",
+            "source_url": "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss"
+          },
+          {
+            "field": "summary",
+            "quote": "raised $12 million in a Series A round led by Northwind Ventures",
+            "source_url": "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss"
+          },
+          {
+            "field": "investors",
+            "quote": "Northwind Ventures led the financing, with participation from Harbor Capital",
+            "source_url": "https://beta-news.example.org/2026/12/meridian-closes-series-a"
+          }
+        ],
+        "uncertain_claims": []
+      }
+    }
+  ],
+  "c_85d35cf7ec": [
+    {
+      "json": {
+        "category": "fundraising",
+        "relevance": "high",
+        "headline": "Meridian Robotics lands $12M Series A",
+        "source_urls": [
+          "https://deltadaily.example.com/tech/meridian-round"
+        ],
+        "company": "Meridian Robotics",
+        "round": "Series A",
+        "amount": "$12 million",
+        "investors": [
+          "Northwind Ventures",
+          "Harbor Capital"
+        ],
+        "summary": "Meridian Robotics has closed a $12 million Series A round.",
+        "evidence": [
+          {
+            "field": "summary",
+            "quote": "Meridian Robotics has closed a $12 million Series A round",
+            "source_url": "https://deltadaily.example.com/tech/meridian-round"
+          }
+        ]
+      }
+    }
+  ],
+  "c_d0b24aa630": [
+    {
+      "error": "transient",
+      "code": "llm_http_503"
+    },
+    {
+      "json": {
+        "category": "talent_move",
+        "relevance": "high",
+        "headline": "Beta Labs appoints Priya Raman as chief technology officer",
+        "source_urls": [
+          "https://alpha-tech.example.com/news/beta-labs-cto"
+        ],
+        "person": "Priya Raman",
+        "previous_role": "Vice President of Engineering at Google Cloud",
+        "new_role": "CTO",
+        "summary": "Beta Labs appointed Priya Raman as its new chief technology officer.",
+        "evidence": [
+          {
+            "field": "summary",
+            "quote": "has appointed Priya Raman, previously a vice president of engineering at Google Cloud, as its new chief technology officer",
+            "source_url": "https://alpha-tech.example.com/news/beta-labs-cto"
+          }
+        ]
+      }
+    }
+  ],
+  "c_762c14feda": [
+    {
+      "json": {
+        "category": "startup_hiring",
+        "relevance": "high",
+        "headline": "Gamma Systems is hiring ahead of launch",
+        "source_urls": [
+          "https://beta-news.example.org/2026/12/gamma-hiring"
+        ],
+        "company": "Gamma Systems",
+        "stage": "seed-stage",
+        "notable_roles": [
+          "founding backend engineer",
+          "developer advocate",
+          "head of sales"
+        ],
+        "apply_or_source_url": "https://beta-news.example.org/2026/12/gamma-hiring"
+      }
+    }
+  ],
+  "c_f8caef933c": [
+    {
+      "json": {
+        "category": "company_spotlight",
+        "relevance": "medium",
+        "headline": "Orbit Freight targets empty miles for regional fleets",
+        "source_urls": [
+          "https://deltadaily.example.com/tech/orbit-freight"
+        ],
+        "company": "Orbit Freight",
+        "what_they_do": "builds route-optimization software for regional trucking fleets",
+        "why_it_matters": "Regional carriers operate on thin margins and have been slow to adopt such tools.",
+        "evidence": [
+          {
+            "field": "what_they_do",
+            "quote": "builds route-optimization software for regional trucking fleets",
+            "source_url": "https://deltadaily.example.com/tech/orbit-freight"
+          },
+          {
+            "field": "why_it_matters",
+            "quote": "Regional carriers, which operate on thin margins, have been slow to adopt such tools",
+            "source_url": "https://deltadaily.example.com/tech/orbit-freight"
+          }
+        ]
+      }
+    }
+  ],
+  "c_b1f0ba68b7": [
+    {
+      "json": {
+        "category": "fundraising",
+        "relevance": "high",
+        "headline": "Pixel Forge lands $18M Series A",
+        "source_urls": [
+          "https://alpha-tech.example.com/news/pixel-forge-seed"
+        ],
+        "company": "Pixel Forge",
+        "round": "Series A",
+        "amount": "$18M",
+        "investors": [
+          "Harbor Capital",
+          "Zenith Partners"
+        ],
+        "summary": "Pixel Forge raised $18 million and will open an office in Tokyo.",
+        "evidence": [
+          {
+            "field": "summary",
+            "quote": "raised $18 million in Series A funding and will open an office in Tokyo",
+            "source_url": "https://alpha-tech.example.com/news/pixel-forge-seed"
+          }
+        ]
+      }
+    }
+  ],
+  "c_c593bba7fd": [
+    {
+      "json": {
+        "category": "off_topic",
+        "relevance": "none",
+        "relevance_reason": "football match report",
+        "source_urls": []
+      }
+    }
+  ],
+  "c_9b49e56bec": [
+    {
+      "json": {
+        "category": "fundraising",
+        "relevance": "high",
+        "headline": "Rivet AI closes $5M pre-seed",
+        "source_urls": [
+          "https://beta-news.example.org/2026/12/rivet-pre-seed"
+        ],
+        "company": "Rivet AI",
+        "round": "pre-seed",
+        "amount": "$5 million",
+        "investors": [
+          "Quartz Angels"
+        ],
+        "summary": null,
+        "evidence": [
+          {
+            "field": "amount",
+            "quote": "closed a $5 million pre-seed round",
+            "source_url": "https://beta-news.example.org/2026/12/rivet-pre-seed"
+          }
+        ]
+      }
+    }
+  ],
+  "c_05576811c2": [
+    {
+      "text": "Sure! Here is the data: {category: talent_move, person: Dana Okafor"
+    },
+    {
+      "json": {
+        "category": "talent_move",
+        "relevance": "medium",
+        "headline": "Quartz Health names Dana Okafor head of product",
+        "source_urls": [
+          "https://alpha-tech.example.com/news/quartz-head-of-product"
+        ],
+        "person": "Dana Okafor",
+        "previous_role": "unknown",
+        "new_role": "head of product",
+        "summary": "Quartz Health named Dana Okafor as its head of product.",
+        "evidence": [
+          {
+            "field": "summary",
+            "quote": "Quartz Health has named Dana Okafor as its head of product",
+            "source_url": "https://alpha-tech.example.com/news/quartz-head-of-product"
+          }
+        ],
+        "uncertain_claims": [
+          "Previous title was not disclosed."
+        ]
+      }
+    }
+  ],
+  "c_32afd7a171": [
+    {
+      "text": "not json at all"
+    },
+    {
+      "text": "{\"category\": \"fundraising\", \"relevance\": \"high\"}"
+    }
+  ],
+  "c_01bf028ab8": [
+    {
+      "error": "permanent",
+      "code": "llm_http_401"
+    }
+  ],
+  "c_46449546cb": [
+    {
+      "json": {
+        "category": "company_spotlight",
+        "relevance": "low",
+        "source_urls": [
+          "https://metrosport.example.com/lifestyle/acme-furniture"
+        ],
+        "company": "Acme Furniture",
+        "what_they_do": "opened a new showroom downtown"
+      }
+    }
+  ],
+  "c_c004bda043": [
+    {
+      "json": {
+        "category": "fundraising",
+        "relevance": "high",
+        "headline": "Zephyr Bio raises $20 million Series A",
+        "source_urls": [
+          "https://alpha-tech.example.com/news/zephyr-20m"
+        ],
+        "company": "Zephyr Bio",
+        "round": "Series A",
+        "amount": "$20 million",
+        "investors": [
+          "Orchard Partners"
+        ]
+      }
+    }
+  ],
+  "c_0cd00740f4": [
+    {
+      "json": {
+        "category": "fundraising",
+        "relevance": "high",
+        "headline": "Zephyr Bio raises $25 million Series A",
+        "source_urls": [
+          "https://deltadaily.example.com/tech/zephyr-25m"
+        ],
+        "company": "Zephyr Bio",
+        "round": "Series A",
+        "amount": "$25 million",
+        "investors": [
+          "Orchard Partners"
+        ]
+      }
+    }
+  ]
+}

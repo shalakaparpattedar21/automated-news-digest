@@ -1,0 +1,465 @@
+{
+  "_note": "SYNTHETIC test data. All companies, people and articles are invented.",
+  "run": {
+    "run_id": "synthetic-day1-run"
+  },
+  "clusters": [
+    {
+      "cluster_id": "c_af4493279a",
+      "canonical_title": "Meridian Robotics raises $12M Series A",
+      "articles": [
+        {
+          "article_id": "4c071c036dc8",
+          "title": "Meridian Robotics raises $12M Series A",
+          "url": "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss",
+          "normalized_url": "https://alpha-tech.example.com/news/meridian-series-a",
+          "published_at": "2026-12-08T12:00:00Z",
+          "source_name": "Alpha Tech",
+          "clean_text": "Meridian Robotics, a Boston startup building warehouse automation software, said on Tuesday that it has raised $12 million in a Series A round led by Northwind Ventures.\nHarbor Capital also participated in the round, according to a company statement.\nFounded in 2024 by two former logistics engineers, Meridian says its platform reduces picking errors in early customer deployments.\nThe company plans to use the new capital to double its engineering team and expand pilots with three national logistics providers over the next two quarters.",
+          "text_source": "full_article"
+        },
+        {
+          "article_id": "e5adff2ea046",
+          "title": "Meridian Robotics raises $12M Series A",
+          "url": "https://gammawire.example.net/wire/meridian-series-a",
+          "normalized_url": "https://gammawire.example.net/wire/meridian-series-a",
+          "published_at": "2026-12-08T13:00:00Z",
+          "source_name": "Gamma Wire",
+          "clean_text": "Meridian Robotics, a Boston startup building warehouse automation software, said on Tuesday that it has raised $12 million in a Series A round led by Northwind Ventures.\nHarbor Capital also participated in the round, according to a company statement.\nFounded in 2024 by two former logistics engineers, Meridian says its platform reduces picking errors in early customer deployments.\nThe company plans to use the new capital to double its engineering team and expand pilots with three national logistics providers over the next two quarters.",
+          "text_source": "full_article"
+        },
+        {
+          "article_id": "989918ed8bc0",
+          "title": "Meridian Robotics closes $12 million Series A",
+          "url": "https://beta-news.example.org/2026/12/meridian-closes-series-a",
+          "normalized_url": "https://beta-news.example.org/2026/12/meridian-closes-series-a",
+          "published_at": "2026-12-08T14:00:00Z",
+          "source_name": "Beta News",
+          "clean_text": "Warehouse automation startup Meridian Robotics closed a $12 million Series A round, the Boston company announced this week.\nNorthwind Ventures led the financing, with participation from Harbor Capital, and Meridian said it will hire across engineering and sales.\nThe startup sells software that coordinates picking robots inside distribution centers and says early pilots cut errors. It declined to share revenue.",
+          "text_source": "full_article"
+        }
+      ],
+      "source_urls": [
+        "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss",
+        "https://beta-news.example.org/2026/12/meridian-closes-series-a",
+        "https://gammawire.example.net/wire/meridian-series-a"
+      ],
+      "source_names": [
+        "Alpha Tech",
+        "Beta News",
+        "Gamma Wire"
+      ],
+      "n_articles": 3,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "title_fuzzy",
+      "similarity_score": 88.0,
+      "links": [],
+      "reason": "synthetic fixture"
+    },
+    {
+      "cluster_id": "c_85d35cf7ec",
+      "canonical_title": "Meridian Robotics lands Series A funding",
+      "articles": [
+        {
+          "article_id": "85d35cf7ecf4",
+          "title": "Meridian Robotics lands Series A funding",
+          "url": "https://deltadaily.example.com/tech/meridian-round",
+          "normalized_url": "https://deltadaily.example.com/tech/meridian-round",
+          "published_at": "2026-12-08T17:00:00Z",
+          "source_name": "Delta Daily",
+          "clean_text": "Meridian Robotics has closed a $12 million Series A round, the company said. Northwind Ventures led the round and Harbor Capital joined.\nThe Boston-based startup builds warehouse automation software and plans to grow its engineering team over the next two quarters.\nMeridian was founded in 2024 and is working with logistics providers on pilots of its picking-error reduction platform.",
+          "text_source": "full_article"
+        }
+      ],
+      "source_urls": [
+        "https://deltadaily.example.com/tech/meridian-round"
+      ],
+      "source_names": [
+        "Delta Daily"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "synthetic fixture"
+    },
+    {
+      "cluster_id": "c_d0b24aa630",
+      "canonical_title": "Beta Labs hires former Google VP as CTO",
+      "articles": [
+        {
+          "article_id": "b2d9f4638e36",
+          "title": "Beta Labs hires former Google VP as CTO",
+          "url": "https://alpha-tech.example.com/news/beta-labs-cto",
+          "normalized_url": "https://alpha-tech.example.com/news/beta-labs-cto",
+          "published_at": "2026-12-08T02:00:00Z",
+          "source_name": "Alpha Tech",
+          "clean_text": "Beta Labs has appointed Priya Raman, previously a vice president of engineering at Google Cloud, as its new chief technology officer, the company confirmed on Monday.\nRaman will lead a 60-person platform organization and oversee the rollout of the company's inference infrastructure.\nIn a statement, chief executive Tom Alvarez said the hire reflects a push to professionalize engineering ahead of a planned fundraising round next year.",
+          "text_source": "full_article"
+        },
+        {
+          "article_id": "c16a0756640a",
+          "title": "Beta Labs names Priya Raman CTO",
+          "url": "https://deltadaily.example.com/tech/beta-labs-new-cto",
+          "normalized_url": "https://deltadaily.example.com/tech/beta-labs-new-cto",
+          "published_at": "2026-12-08T03:00:00Z",
+          "source_name": "Delta Daily",
+          "clean_text": "Beta Labs has appointed Priya Raman, previously a vice president of engineering at Google Cloud, as its new chief technology officer, the company said on Monday.\nRaman will lead a 60-person platform organization and oversee the rollout of the company's inference infrastructure.\nIn a statement, chief executive Tom Alvarez said the hire reflects a push to professionalize engineering ahead of a planned fundraising round next year.",
+          "text_source": "full_article"
+        }
+      ],
+      "source_urls": [
+        "https://alpha-tech.example.com/news/beta-labs-cto",
+        "https://deltadaily.example.com/tech/beta-labs-new-cto"
+      ],
+      "source_names": [
+        "Alpha Tech",
+        "Delta Daily"
+      ],
+      "n_articles": 2,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "title_fuzzy",
+      "similarity_score": 88.0,
+      "links": [],
+      "reason": "synthetic fixture"
+    },
+    {
+      "cluster_id": "c_762c14feda",
+      "canonical_title": "Gamma Systems is hiring as it nears launch",
+      "articles": [
+        {
+          "article_id": "762c14feda67",
+          "title": "Gamma Systems is hiring as it nears launch",
+          "url": "https://beta-news.example.org/2026/12/gamma-hiring",
+          "normalized_url": "https://beta-news.example.org/2026/12/gamma-hiring",
+          "published_at": "2026-12-07T06:00:00Z",
+          "source_name": "Beta News",
+          "clean_text": "Gamma Systems is hiring across engineering and go-to-market as the seed-stage company prepares for its public launch early next year, according to a post on its careers page.\nOpen roles include a founding backend engineer, a developer advocate and a head of sales, with compensation advertised between $140,000 and $190,000 plus equity.\nThe ten-person team works from Berlin and Lisbon and says it will sponsor visas for senior candidates who want to relocate to either city.",
+          "text_source": "full_article"
+        }
+      ],
+      "source_urls": [
+        "https://beta-news.example.org/2026/12/gamma-hiring"
+      ],
+      "source_names": [
+        "Beta News"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "synthetic fixture"
+    },
+    {
+      "cluster_id": "c_f8caef933c",
+      "canonical_title": "Orbit Freight cuts empty miles for regional fleets",
+      "articles": [
+        {
+          "article_id": "f8caef933c89",
+          "title": "Orbit Freight cuts empty miles for regional fleets",
+          "url": "https://deltadaily.example.com/tech/orbit-freight",
+          "normalized_url": "https://deltadaily.example.com/tech/orbit-freight",
+          "published_at": "2026-12-09T00:00:00Z",
+          "source_name": "Delta Daily",
+          "clean_text": "Orbit Freight builds route-optimization software for regional trucking fleets. The Austin company's platform ingests dispatch and telematics data to cut empty miles.\nOrbit says fleets using the product reduced deadhead miles by 11 percent in a 90-day pilot.\nRegional carriers, which operate on thin margins, have been slow to adopt such tools, according to industry analysts.",
+          "text_source": "full_article"
+        }
+      ],
+      "source_urls": [
+        "https://deltadaily.example.com/tech/orbit-freight"
+      ],
+      "source_names": [
+        "Delta Daily"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "synthetic fixture"
+    },
+    {
+      "cluster_id": "c_b1f0ba68b7",
+      "canonical_title": "Pixel Forge raises $8M seed",
+      "articles": [
+        {
+          "article_id": "b1f0ba68b74d",
+          "title": "Pixel Forge raises $8M seed",
+          "url": "https://alpha-tech.example.com/news/pixel-forge-seed",
+          "normalized_url": "https://alpha-tech.example.com/news/pixel-forge-seed",
+          "published_at": "2026-12-09T02:00:00Z",
+          "source_name": "Alpha Tech",
+          "clean_text": "Pixel Forge, a Lisbon game-tools startup, has raised $8 million in seed funding led by Harbor Capital, the company said on Wednesday.\nThe money will fund the launch of its asset-pipeline product for small studios. Pixel Forge was founded in 2025.",
+          "text_source": "full_article"
+        }
+      ],
+      "source_urls": [
+        "https://alpha-tech.example.com/news/pixel-forge-seed"
+      ],
+      "source_names": [
+        "Alpha Tech"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "synthetic fixture"
+    },
+    {
+      "cluster_id": "c_c593bba7fd",
+      "canonical_title": "City FC beat Rovers 3-1",
+      "articles": [
+        {
+          "article_id": "c593bba7fd98",
+          "title": "City FC beat Rovers 3-1",
+          "url": "https://metrosport.example.com/football/city-rovers",
+          "normalized_url": "https://metrosport.example.com/football/city-rovers",
+          "published_at": "2026-12-07T16:00:00Z",
+          "source_name": "Metro Sport",
+          "clean_text": "City FC beat Rovers 3-1 on Saturday in front of a sold-out crowd. The winning goal came in the 78th minute after a long spell of pressure.\nThe manager praised the squad's discipline and said the team would now focus on the cup quarter-final next month, with several players returning from injury.",
+          "text_source": "full_article"
+        }
+      ],
+      "source_urls": [
+        "https://metrosport.example.com/football/city-rovers"
+      ],
+      "source_names": [
+        "Metro Sport"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "synthetic fixture"
+    },
+    {
+      "cluster_id": "c_9b49e56bec",
+      "canonical_title": "Rivet AI closes pre-seed round",
+      "articles": [
+        {
+          "article_id": "9b49e56bec5f",
+          "title": "Rivet AI closes pre-seed round",
+          "url": "https://beta-news.example.org/2026/12/rivet-pre-seed",
+          "normalized_url": "https://beta-news.example.org/2026/12/rivet-pre-seed",
+          "published_at": null,
+          "source_name": "Beta News",
+          "clean_text": "Rivet AI has closed a $5 million pre-seed round, according to a post on the company's blog. The round was led by Quartz Angels.\nRivet AI builds tooling for evaluating language-model applications and says it has twelve paying design partners.",
+          "text_source": "full_article"
+        }
+      ],
+      "source_urls": [
+        "https://beta-news.example.org/2026/12/rivet-pre-seed"
+      ],
+      "source_names": [
+        "Beta News"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "synthetic fixture"
+    },
+    {
+      "cluster_id": "c_05576811c2",
+      "canonical_title": "Quartz Health names head of product",
+      "articles": [
+        {
+          "article_id": "05576811c2ed",
+          "title": "Quartz Health names head of product",
+          "url": "https://alpha-tech.example.com/news/quartz-head-of-product",
+          "normalized_url": "https://alpha-tech.example.com/news/quartz-head-of-product",
+          "published_at": "2026-12-08T20:00:00Z",
+          "source_name": "Alpha Tech",
+          "clean_text": "Quartz Health has named Dana Okafor as its head of product, the company said on Thursday.\nOkafor joins from a Series B analytics startup; Quartz did not disclose her previous title. She starts in January and will report to the chief executive.",
+          "text_source": "full_article"
+        }
+      ],
+      "source_urls": [
+        "https://alpha-tech.example.com/news/quartz-head-of-product"
+      ],
+      "source_names": [
+        "Alpha Tech"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "synthetic fixture"
+    },
+    {
+      "cluster_id": "c_32afd7a171",
+      "canonical_title": "Lumen Data launches data catalog",
+      "articles": [
+        {
+          "article_id": "32afd7a171e6",
+          "title": "Lumen Data launches data catalog",
+          "url": "https://deltadaily.example.com/tech/lumen-catalog",
+          "normalized_url": "https://deltadaily.example.com/tech/lumen-catalog",
+          "published_at": "2026-12-08T22:00:00Z",
+          "source_name": "Delta Daily",
+          "clean_text": "Lumen Data announced a new data-catalog product aimed at mid-size companies on Tuesday, saying it connects to common warehouses.\nThe company, based in Toronto, described the launch as the first step in a broader platform strategy and will host a webinar next week.",
+          "text_source": "full_article"
+        }
+      ],
+      "source_urls": [
+        "https://deltadaily.example.com/tech/lumen-catalog"
+      ],
+      "source_names": [
+        "Delta Daily"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "synthetic fixture"
+    },
+    {
+      "cluster_id": "c_01bf028ab8",
+      "canonical_title": "Vexta Pay expands to three markets",
+      "articles": [
+        {
+          "article_id": "01bf028ab8f8",
+          "title": "Vexta Pay expands to three markets",
+          "url": "https://alpha-tech.example.com/news/vexta-expands",
+          "normalized_url": "https://alpha-tech.example.com/news/vexta-expands",
+          "published_at": "2026-12-08T23:00:00Z",
+          "source_name": "Alpha Tech",
+          "clean_text": "Vexta Pay is expanding its payments platform to three new markets, the company said on Monday, adding local currency support for merchants.\nThe Singapore startup says the expansion follows strong demand from small online retailers and will be supported by a new regional team.",
+          "text_source": "full_article"
+        }
+      ],
+      "source_urls": [
+        "https://alpha-tech.example.com/news/vexta-expands"
+      ],
+      "source_names": [
+        "Alpha Tech"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "synthetic fixture"
+    },
+    {
+      "cluster_id": "c_e6496c5ff8",
+      "canonical_title": "Delta Bio spins out from university lab",
+      "articles": [
+        {
+          "article_id": "e6496c5ff8eb",
+          "title": "Delta Bio spins out from university lab",
+          "url": "https://beta-news.example.org/news/delta-bio",
+          "normalized_url": "https://beta-news.example.org/news/delta-bio",
+          "published_at": "2026-12-09T01:00:00Z",
+          "source_name": "Beta News",
+          "clean_text": "",
+          "text_source": "none"
+        }
+      ],
+      "source_urls": [
+        "https://beta-news.example.org/news/delta-bio"
+      ],
+      "source_names": [
+        "Beta News"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "synthetic fixture"
+    },
+    {
+      "cluster_id": "c_46449546cb",
+      "canonical_title": "Acme Furniture opens downtown showroom",
+      "articles": [
+        {
+          "article_id": "46449546cbf2",
+          "title": "Acme Furniture opens downtown showroom",
+          "url": "https://metrosport.example.com/lifestyle/acme-furniture",
+          "normalized_url": "https://metrosport.example.com/lifestyle/acme-furniture",
+          "published_at": "2026-12-08T18:00:00Z",
+          "source_name": "Metro Sport",
+          "clean_text": "Acme Furniture opened a new showroom downtown on Friday, featuring a range of sofas and dining tables from regional makers.\nThe retailer says it plans seasonal discounts through the end of the month and extended opening hours on weekends for shoppers.",
+          "text_source": "full_article"
+        }
+      ],
+      "source_urls": [
+        "https://metrosport.example.com/lifestyle/acme-furniture"
+      ],
+      "source_names": [
+        "Metro Sport"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "synthetic fixture"
+    },
+    {
+      "cluster_id": "c_c004bda043",
+      "canonical_title": "Zephyr Bio raises $20M Series A",
+      "articles": [
+        {
+          "article_id": "c004bda0430a",
+          "title": "Zephyr Bio raises $20M Series A",
+          "url": "https://alpha-tech.example.com/news/zephyr-20m",
+          "normalized_url": "https://alpha-tech.example.com/news/zephyr-20m",
+          "published_at": "2026-12-08T10:00:00Z",
+          "source_name": "Alpha Tech",
+          "clean_text": "Zephyr Bio, a Cambridge biotech tools startup, said it raised $20 million in a Series A round led by Orchard Partners.\nThe company develops instruments for sequencing single cells and plans to expand its manufacturing capacity during the coming year.",
+          "text_source": "full_article"
+        }
+      ],
+      "source_urls": [
+        "https://alpha-tech.example.com/news/zephyr-20m"
+      ],
+      "source_names": [
+        "Alpha Tech"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "synthetic fixture"
+    },
+    {
+      "cluster_id": "c_0cd00740f4",
+      "canonical_title": "Zephyr Bio secures $25M Series A",
+      "articles": [
+        {
+          "article_id": "0cd00740f4af",
+          "title": "Zephyr Bio secures $25M Series A",
+          "url": "https://deltadaily.example.com/tech/zephyr-25m",
+          "normalized_url": "https://deltadaily.example.com/tech/zephyr-25m",
+          "published_at": "2026-12-08T11:00:00Z",
+          "source_name": "Delta Daily",
+          "clean_text": "Zephyr Bio has secured $25 million in Series A funding led by Orchard Partners, according to a regulatory filing seen by Beta News.\nThe Cambridge company makes single-cell sequencing instruments and told investors it will add manufacturing capacity.",
+          "text_source": "full_article"
+        }
+      ],
+      "source_urls": [
+        "https://deltadaily.example.com/tech/zephyr-25m"
+      ],
+      "source_names": [
+        "Delta Daily"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "synthetic fixture"
+    }
+  ],
+  "blocked_merges": []
+}

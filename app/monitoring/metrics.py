@@ -57,6 +57,7 @@ class RunStats:
         self.sources: list[dict] = []
         self.dedup: dict = {}
         self.http: dict = {}
+        self.sections: dict[str, dict] = {}  # extra stage-specific blocks (Day 2 adds "llm")
         self.total_seconds = 0.0
 
     def inc(self, name: str, n: int = 1) -> None:
@@ -83,4 +84,5 @@ class RunStats:
             "http": self.http,
             "dedup": self.dedup,
             "sources": self.sources,
+            **self.sections,
         }

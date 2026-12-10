@@ -68,6 +68,36 @@ class Settings(BaseModel):
     min_shared_tokens: int = 2  # blocking: candidate pair must share >= N distinctive tokens
     max_cluster_size: int = 50  # refuse merges that would exceed this
 
+    # --- Day 2: LLM extraction ---
+    llm_concurrency: int = Field(4, ge=1, le=16)  # clusters in flight at once
+    llm_timeout: float = 60.0
+    llm_max_retries: int = Field(2, ge=0, le=6)  # retries for transient LLM errors
+    llm_repair_attempts: int = Field(1, ge=0, le=3)  # re-prompts after invalid JSON / schema failure
+    llm_backoff_base: float = 1.0
+    llm_backoff_max: float = 20.0
+    llm_max_output_tokens: int = Field(1200, ge=100)
+    llm_max_input_chars: int = Field(12000, ge=500)  # article text budget per cluster (titles excluded)
+    llm_max_articles: int = Field(4, ge=1, le=10)  # articles sent per cluster
+    min_input_chars: int = 200  # less article text than this => no LLM call (recorded as skipped)
+    min_relevance: str = Field("medium", pattern="^(high|medium|low)$")  # stories below this are filtered out
+    syndication_similarity: float = Field(90.0, ge=0, le=100)  # lead-text ratio at/above which two articles are copies
+
+    # --- Day 2: grounding ---
+    role_token_support: float = Field(0.75, ge=0, le=1)  # share of role tokens that must co-occur in one sentence
+    freetext_overlap_min: float = Field(0.5, ge=0, le=1)  # content-token overlap for free-text claims
+    quote_fuzzy_threshold: float = Field(92.0, ge=0, le=100)  # RapidFuzz partial_ratio for evidence quotes
+
+    # --- Day 2: ranking (weights are normalized by their sum) ---
+    rank_w_recency: float = Field(0.18, ge=0)
+    rank_w_relevance: float = Field(0.17, ge=0)
+    rank_w_signal: float = Field(0.06, ge=0)
+    rank_w_completeness: float = Field(0.14, ge=0)
+    rank_w_verification: float = Field(0.35, ge=0)
+    rank_w_coverage: float = Field(0.10, ge=0)
+    rank_half_life_hours: float = Field(48.0, gt=0)
+    rank_missing_date_score: float = Field(0.25, ge=0, le=1)
+    rank_coverage_cap: int = Field(3, ge=2)  # independent sources at which coverage saturates
+
     log_level: str = "INFO"
 
     @classmethod
