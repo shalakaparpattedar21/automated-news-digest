@@ -171,6 +171,41 @@ def run_extract(args) -> int:
     return 0 if (res.stories or res.filtered_out or not clusters) else 2
 
 
+def run_edition(args) -> int:
+    from app.publishing.service import PublishError, generate_from_day2
+    from app.publishing.store import EditionStore, StoreError
+
+    settings = Settings.from_env()
+    path = Path(args.input)
+    try:
+        day2 = json.loads(path.read_text(encoding="utf-8"))
+    except OSError:
+        raise CLIError(f"input file not found or unreadable: {path} (run `python -m app.cli extract` first)") from None
+    except ValueError:
+        raise CLIError(f"{path} is not valid JSON") from None
+    generated_at = None
+    if args.generated_at:
+        try:
+            generated_at = datetime.fromisoformat(args.generated_at.replace("Z", "+00:00"))
+        except ValueError:
+            raise CLIError("--generated-at must be an ISO timestamp, e.g. 2026-12-09T09:00:00Z") from None
+    try:
+        store = None if args.no_store else EditionStore(args.db or settings.db_path)
+        gen = generate_from_day2(day2, store, generated_at=generated_at, edition_id=args.edition_id)
+    except (PublishError, StoreError) as exc:
+        raise CLIError(getattr(exc, "message", str(exc))) from None
+    out = Path(args.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "edition.md").write_text(gen.markdown, encoding="utf-8")
+    (out / "edition.json").write_text(gen.edition.model_dump_json(indent=2), encoding="utf-8")
+    st = gen.edition.stats
+    sys.stdout.write(f"Edition {gen.edition.edition_id}: {st.stories_published} stories "
+                     f"({', '.join(f'{k}={v}' for k, v in gen.edition.counts.items())}), {st.stories_needs_review} need review\n")
+    sys.stdout.write(f"Wrote {out / 'edition.md'}\nWrote {out / 'edition.json'}\n")
+    sys.stdout.write(f"Stored in {store.path}\n" if store else "Not stored (--no-store)\n")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="news-digest")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -186,11 +221,18 @@ def main(argv: list[str] | None = None) -> int:
     ext.add_argument("--mock-llm", metavar="SCRIPT.json", help="offline demo: replay scripted LLM responses instead of calling a provider")
     ext.add_argument("--now", help="ISO timestamp used as the ranking reference time (default: current time)")
     ext.add_argument("--max-clusters", type=int, help="process only the first N clusters")
+    edn = sub.add_parser("edition", help="Day 3: build edition.md / edition.json from a Day 2 JSON file and store it in SQLite")
+    edn.add_argument("--input", default="data/day2.json", help="Day 2 JSON written by `extract`")
+    edn.add_argument("--out-dir", default="data/edition", help="folder for edition.md and edition.json")
+    edn.add_argument("--db", help="SQLite file (default: DIGEST_DB_PATH or data/digest.db)")
+    edn.add_argument("--no-store", action="store_true", help="write the files only; do not save to SQLite")
+    edn.add_argument("--generated-at", help="ISO timestamp to record as generation time (default: now; fixed value gives reproducible samples)")
+    edn.add_argument("--edition-id", help="explicit edition id (default: generated)")
     args = p.parse_args(argv)
 
-    if args.cmd == "extract":
+    if args.cmd in ("extract", "edition"):
         try:
-            return run_extract(args)
+            return run_extract(args) if args.cmd == "extract" else run_edition(args)
         except CLIError as exc:
             sys.stderr.write(f"error: {exc}\n")
             return 2

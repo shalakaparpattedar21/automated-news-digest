@@ -1,0 +1,2011 @@
+{
+  "schema_version": "day2.v1",
+  "scope_note": "Grounding reports source-text support only. 'supported' does not mean independently verified as true.",
+  "run": {
+    "run_id": "20261209T100436Z-059538",
+    "started_at": "2026-12-09T10:04:36.502855+00:00",
+    "total_seconds": 0.8949,
+    "stage_seconds": {
+      "extract_and_ground": 0.8931,
+      "rank_and_reconcile": 0.0011
+    },
+    "counters": {
+      "clusters_total": 15,
+      "failure_schema_validation": 1,
+      "failure_llm_http_401": 1,
+      "clusters_extracted": 12,
+      "clusters_failed": 2,
+      "clusters_skipped": 1,
+      "stories_filtered_out": 2,
+      "stories_ranked": 9,
+      "stories_needs_review": 4,
+      "duplicates_merged": 1,
+      "conflicts_flagged": 1,
+      "inputs_truncated": 0,
+      "stories_fundraising": 5,
+      "stories_talent_move": 2,
+      "stories_company_spotlight": 1,
+      "stories_startup_hiring": 1
+    },
+    "http": {},
+    "dedup": {},
+    "sources": [],
+    "llm": {
+      "provider": "mock",
+      "model": "mock-model",
+      "requests": 17,
+      "retries": 1,
+      "repair_attempts": 2,
+      "responses": 15,
+      "responses_with_usage": 0,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usage_complete": false,
+      "estimated_cost_usd": null,
+      "note": "provider returned no usage metadata; token counts and cost are unavailable"
+    },
+    "ingestion_run_id": "synthetic-day1-run",
+    "ranking_reference_time": "2026-12-09T08:00:00+00:00"
+  },
+  "stories": [
+    {
+      "cluster_id": "c_af4493279a",
+      "category": "fundraising",
+      "category_label": "Fundraising",
+      "headline": "Meridian Robotics raises $12M Series A led by Northwind Ventures",
+      "source_title": "Meridian Robotics raises $12M Series A",
+      "data": {
+        "company": "Meridian Robotics",
+        "round": "Series A",
+        "amount": "$12M",
+        "investors": [
+          "Northwind Ventures",
+          "Harbor Capital"
+        ],
+        "summary": "Meridian Robotics raised $12 million in a Series A round led by Northwind Ventures."
+      },
+      "source_urls": [
+        "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss",
+        "https://beta-news.example.org/2026/12/meridian-closes-series-a",
+        "https://deltadaily.example.com/tech/meridian-round"
+      ],
+      "cluster_source_urls": [
+        "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss",
+        "https://beta-news.example.org/2026/12/meridian-closes-series-a",
+        "https://gammawire.example.net/wire/meridian-series-a",
+        "https://deltadaily.example.com/tech/meridian-round"
+      ],
+      "published_at": "2026-12-08T12:00:00Z",
+      "relevance": "high",
+      "relevance_reason": "Series A announcement by a startup",
+      "uncertain_claims": [],
+      "needs_review": false,
+      "review_reasons": [],
+      "grounding": {
+        "scope": "source_text_support_only",
+        "support_level": "supported",
+        "verification_score": 1.0,
+        "checks": [
+          {
+            "field": "company",
+            "value": "Meridian Robotics",
+            "status": "supported",
+            "method": "exact_phrase",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "4c071c036dc8",
+                "source_url": "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss",
+                "snippet": "Meridian Robotics raises $12M Series A",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "4c071c036dc8",
+                "source_url": "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss",
+                "snippet": "Meridian Robotics, a Boston startup building warehouse automation software, said on Tuesday that it has raised $12 million in a Series A round led by Northwind Ventures.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "round",
+            "value": "Series A",
+            "status": "supported",
+            "method": "canonical_round",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "4c071c036dc8",
+                "source_url": "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss",
+                "snippet": "Meridian Robotics raises $12M Series A",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "4c071c036dc8",
+                "source_url": "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss",
+                "snippet": "Meridian Robotics, a Boston startup building warehouse automation software, said on Tuesday that it has raised $12 million in a Series A round led by Northwind Ventures.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "amount",
+            "value": "$12M",
+            "status": "supported",
+            "method": "numeric_amount",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "4c071c036dc8",
+                "source_url": "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss",
+                "snippet": "Meridian Robotics raises $12M Series A",
+                "match_type": "numeric",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "4c071c036dc8",
+                "source_url": "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss",
+                "snippet": "Meridian Robotics, a Boston startup building warehouse automation software, said on Tuesday that it has raised $12 million in a Series A round led by Northwind Ventures.",
+                "match_type": "numeric",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "investors",
+            "value": [
+              "Northwind Ventures",
+              "Harbor Capital"
+            ],
+            "status": "supported",
+            "method": "per_item",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "4c071c036dc8",
+                "source_url": "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss",
+                "snippet": "Meridian Robotics, a Boston startup building warehouse automation software, said on Tuesday that it has raised $12 million in a Series A round led by Northwind Ventures.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "989918ed8bc0",
+                "source_url": "https://beta-news.example.org/2026/12/meridian-closes-series-a",
+                "snippet": "Northwind Ventures led the financing, with participation from Harbor Capital, and Meridian said it will hire across engineering and sales.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "4c071c036dc8",
+                "source_url": "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss",
+                "snippet": "Harbor Capital also participated in the round, according to a company statement.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "summary",
+            "value": "Meridian Robotics raised $12 million in a Series A round led by Northwind Ventures.",
+            "status": "supported",
+            "method": "freetext+quote",
+            "detail": "content-word overlap 100%",
+            "evidence": [
+              {
+                "article_id": "4c071c036dc8",
+                "source_url": "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss",
+                "snippet": "Meridian Robotics, a Boston startup building warehouse automation software, said on Tuesday that it has raised $12 million in a Series A round led by Northwind Ventures.",
+                "match_type": "quote_verified",
+                "origin": "llm_quote_verified"
+              }
+            ]
+          },
+          {
+            "field": "headline",
+            "value": "Meridian Robotics raises $12M Series A led by Northwind Ventures",
+            "status": "supported",
+            "method": "freetext",
+            "detail": "content-word overlap 100%",
+            "evidence": []
+          }
+        ],
+        "quote_checks": [
+          {
+            "field": "amount",
+            "quote_found": true,
+            "match": "exact",
+            "claimed_url": "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss",
+            "url_ok": true,
+            "note": null
+          },
+          {
+            "field": "summary",
+            "quote_found": true,
+            "match": "exact",
+            "claimed_url": "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss",
+            "url_ok": true,
+            "note": null
+          },
+          {
+            "field": "investors",
+            "quote_found": true,
+            "match": "exact",
+            "claimed_url": "https://beta-news.example.org/2026/12/meridian-closes-series-a",
+            "url_ok": true,
+            "note": null
+          }
+        ],
+        "url_notes": [],
+        "dropped_values": [],
+        "needs_review": false,
+        "review_reasons": []
+      },
+      "input": {
+        "included": [
+          {
+            "article_id": "4c071c036dc8",
+            "url": "https://alpha-tech.example.com/news/meridian-series-a?utm_source=rss",
+            "chars_available": 540,
+            "chars_sent": 540,
+            "truncated": false
+          },
+          {
+            "article_id": "989918ed8bc0",
+            "url": "https://beta-news.example.org/2026/12/meridian-closes-series-a",
+            "chars_available": 413,
+            "chars_sent": 413,
+            "truncated": false
+          }
+        ],
+        "omitted": [
+          {
+            "article_id": "e5adff2ea046",
+            "url": "https://gammawire.example.net/wire/meridian-series-a",
+            "reason": "syndicated_copy"
+          }
+        ],
+        "chars_available": 953,
+        "chars_sent": 953,
+        "truncated": false
+      },
+      "ranking": {
+        "score": 0.896096,
+        "components": [
+          {
+            "name": "recency",
+            "value": 0.7492,
+            "weight": 0.18,
+            "contribution": 0.134848,
+            "detail": "earliest article 2026-12-08T12:00:00+00:00 is 20.0h old (half-life 48h)"
+          },
+          {
+            "name": "relevance",
+            "value": 1.0,
+            "weight": 0.17,
+            "contribution": 0.17,
+            "detail": "LLM relevance 'high'"
+          },
+          {
+            "name": "signal",
+            "value": 0.8541,
+            "weight": 0.06,
+            "contribution": 0.051248,
+            "detail": "best text source 1, 953 chars sent (depth 0.64)"
+          },
+          {
+            "name": "completeness",
+            "value": 1.0,
+            "weight": 0.14,
+            "contribution": 0.14,
+            "detail": "5/5 fields populated"
+          },
+          {
+            "name": "verification",
+            "value": 1.0,
+            "weight": 0.35,
+            "contribution": 0.35,
+            "detail": "grounding support level 'supported'"
+          },
+          {
+            "name": "coverage",
+            "value": 0.5,
+            "weight": 0.1,
+            "contribution": 0.05,
+            "detail": "2 independent source(s) from 3 article(s) / 3 URL(s); merged as non-independent: ['syndicated_copy:Alpha Tech~Gamma Wire']"
+          }
+        ],
+        "reference_time": "2026-12-09T08:00:00Z",
+        "date_basis": "earliest_article_date",
+        "independent_sources": 2,
+        "n_urls": 3
+      },
+      "rank": 1,
+      "duplicate_cluster_ids": [
+        "c_85d35cf7ec"
+      ],
+      "llm_model": "mock-model"
+    },
+    {
+      "cluster_id": "c_d0b24aa630",
+      "category": "talent_move",
+      "category_label": "Talent / Leadership Moves",
+      "headline": "Beta Labs appoints Priya Raman as chief technology officer",
+      "source_title": "Beta Labs hires former Google VP as CTO",
+      "data": {
+        "person": "Priya Raman",
+        "previous_role": "Vice President of Engineering at Google Cloud",
+        "new_role": "CTO",
+        "summary": "Beta Labs appointed Priya Raman as its new chief technology officer."
+      },
+      "source_urls": [
+        "https://alpha-tech.example.com/news/beta-labs-cto"
+      ],
+      "cluster_source_urls": [
+        "https://alpha-tech.example.com/news/beta-labs-cto",
+        "https://deltadaily.example.com/tech/beta-labs-new-cto"
+      ],
+      "published_at": "2026-12-08T02:00:00Z",
+      "relevance": "high",
+      "relevance_reason": null,
+      "uncertain_claims": [],
+      "needs_review": false,
+      "review_reasons": [],
+      "grounding": {
+        "scope": "source_text_support_only",
+        "support_level": "supported",
+        "verification_score": 1.0,
+        "checks": [
+          {
+            "field": "person",
+            "value": "Priya Raman",
+            "status": "supported",
+            "method": "exact_phrase",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "b2d9f4638e36",
+                "source_url": "https://alpha-tech.example.com/news/beta-labs-cto",
+                "snippet": "Beta Labs has appointed Priya Raman, previously a vice president of engineering at Google Cloud, as its new chief technology officer, the company confirmed on Monday.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "previous_role",
+            "value": "Vice President of Engineering at Google Cloud",
+            "status": "supported",
+            "method": "exact_phrase",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "b2d9f4638e36",
+                "source_url": "https://alpha-tech.example.com/news/beta-labs-cto",
+                "snippet": "Beta Labs has appointed Priya Raman, previously a vice president of engineering at Google Cloud, as its new chief technology officer, the company confirmed on Monday.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "new_role",
+            "value": "CTO",
+            "status": "supported",
+            "method": "exact_phrase",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "b2d9f4638e36",
+                "source_url": "https://alpha-tech.example.com/news/beta-labs-cto",
+                "snippet": "Beta Labs hires former Google VP as CTO",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "b2d9f4638e36",
+                "source_url": "https://alpha-tech.example.com/news/beta-labs-cto",
+                "snippet": "Beta Labs has appointed Priya Raman, previously a vice president of engineering at Google Cloud, as its new chief technology officer, the company confirmed on Monday.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "summary",
+            "value": "Beta Labs appointed Priya Raman as its new chief technology officer.",
+            "status": "supported",
+            "method": "freetext+quote",
+            "detail": "content-word overlap 100%",
+            "evidence": [
+              {
+                "article_id": "b2d9f4638e36",
+                "source_url": "https://alpha-tech.example.com/news/beta-labs-cto",
+                "snippet": "Beta Labs has appointed Priya Raman, previously a vice president of engineering at Google Cloud, as its new chief technology officer, the company confirmed on Monday.",
+                "match_type": "quote_verified",
+                "origin": "llm_quote_verified"
+              }
+            ]
+          },
+          {
+            "field": "headline",
+            "value": "Beta Labs appoints Priya Raman as chief technology officer",
+            "status": "supported",
+            "method": "freetext",
+            "detail": "content-word overlap 88%",
+            "evidence": []
+          }
+        ],
+        "quote_checks": [
+          {
+            "field": "summary",
+            "quote_found": true,
+            "match": "exact",
+            "claimed_url": "https://alpha-tech.example.com/news/beta-labs-cto",
+            "url_ok": true,
+            "note": null
+          }
+        ],
+        "url_notes": [],
+        "dropped_values": [],
+        "needs_review": false,
+        "review_reasons": []
+      },
+      "input": {
+        "included": [
+          {
+            "article_id": "b2d9f4638e36",
+            "url": "https://alpha-tech.example.com/news/beta-labs-cto",
+            "chars_available": 436,
+            "chars_sent": 436,
+            "truncated": false
+          }
+        ],
+        "omitted": [
+          {
+            "article_id": "c16a0756640a",
+            "url": "https://deltadaily.example.com/tech/beta-labs-new-cto",
+            "reason": "syndicated_copy"
+          }
+        ],
+        "chars_available": 436,
+        "chars_sent": 436,
+        "truncated": false
+      },
+      "ranking": {
+        "score": 0.819692,
+        "components": [
+          {
+            "name": "recency",
+            "value": 0.6484,
+            "weight": 0.18,
+            "contribution": 0.116716,
+            "detail": "earliest article 2026-12-08T02:00:00+00:00 is 30.0h old (half-life 48h)"
+          },
+          {
+            "name": "relevance",
+            "value": 1.0,
+            "weight": 0.17,
+            "contribution": 0.17,
+            "detail": "LLM relevance 'high'"
+          },
+          {
+            "name": "signal",
+            "value": 0.7163,
+            "weight": 0.06,
+            "contribution": 0.042976,
+            "detail": "best text source 1, 436 chars sent (depth 0.29)"
+          },
+          {
+            "name": "completeness",
+            "value": 1.0,
+            "weight": 0.14,
+            "contribution": 0.14,
+            "detail": "4/4 fields populated"
+          },
+          {
+            "name": "verification",
+            "value": 1.0,
+            "weight": 0.35,
+            "contribution": 0.35,
+            "detail": "grounding support level 'supported'"
+          },
+          {
+            "name": "coverage",
+            "value": 0.0,
+            "weight": 0.1,
+            "contribution": 0.0,
+            "detail": "1 independent source(s) from 2 article(s) / 2 URL(s); merged as non-independent: ['same_domain:example.com']"
+          }
+        ],
+        "reference_time": "2026-12-09T08:00:00Z",
+        "date_basis": "earliest_article_date",
+        "independent_sources": 1,
+        "n_urls": 2
+      },
+      "rank": 2,
+      "duplicate_cluster_ids": [],
+      "llm_model": "mock-model"
+    },
+    {
+      "cluster_id": "c_0cd00740f4",
+      "category": "fundraising",
+      "category_label": "Fundraising",
+      "headline": "Zephyr Bio raises $25 million Series A",
+      "source_title": "Zephyr Bio secures $25M Series A",
+      "data": {
+        "company": "Zephyr Bio",
+        "round": "Series A",
+        "amount": "$25 million",
+        "investors": [
+          "Orchard Partners"
+        ],
+        "summary": null
+      },
+      "source_urls": [
+        "https://deltadaily.example.com/tech/zephyr-25m"
+      ],
+      "cluster_source_urls": [
+        "https://deltadaily.example.com/tech/zephyr-25m"
+      ],
+      "published_at": "2026-12-08T11:00:00Z",
+      "relevance": "high",
+      "relevance_reason": null,
+      "uncertain_claims": [],
+      "needs_review": true,
+      "review_reasons": [
+        "conflicting_record:c_c004bda043"
+      ],
+      "grounding": {
+        "scope": "source_text_support_only",
+        "support_level": "supported",
+        "verification_score": 1.0,
+        "checks": [
+          {
+            "field": "company",
+            "value": "Zephyr Bio",
+            "status": "supported",
+            "method": "exact_phrase",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "0cd00740f4af",
+                "source_url": "https://deltadaily.example.com/tech/zephyr-25m",
+                "snippet": "Zephyr Bio secures $25M Series A",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "0cd00740f4af",
+                "source_url": "https://deltadaily.example.com/tech/zephyr-25m",
+                "snippet": "Zephyr Bio has secured $25 million in Series A funding led by Orchard Partners, according to a regulatory filing seen by Beta News.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "round",
+            "value": "Series A",
+            "status": "supported",
+            "method": "canonical_round",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "0cd00740f4af",
+                "source_url": "https://deltadaily.example.com/tech/zephyr-25m",
+                "snippet": "Zephyr Bio secures $25M Series A",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "0cd00740f4af",
+                "source_url": "https://deltadaily.example.com/tech/zephyr-25m",
+                "snippet": "Zephyr Bio has secured $25 million in Series A funding led by Orchard Partners, according to a regulatory filing seen by Beta News.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "amount",
+            "value": "$25 million",
+            "status": "supported",
+            "method": "numeric_amount",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "0cd00740f4af",
+                "source_url": "https://deltadaily.example.com/tech/zephyr-25m",
+                "snippet": "Zephyr Bio secures $25M Series A",
+                "match_type": "numeric",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "0cd00740f4af",
+                "source_url": "https://deltadaily.example.com/tech/zephyr-25m",
+                "snippet": "Zephyr Bio has secured $25 million in Series A funding led by Orchard Partners, according to a regulatory filing seen by Beta News.",
+                "match_type": "numeric",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "investors",
+            "value": [
+              "Orchard Partners"
+            ],
+            "status": "supported",
+            "method": "per_item",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "0cd00740f4af",
+                "source_url": "https://deltadaily.example.com/tech/zephyr-25m",
+                "snippet": "Zephyr Bio has secured $25 million in Series A funding led by Orchard Partners, according to a regulatory filing seen by Beta News.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "summary",
+            "value": null,
+            "status": "missing",
+            "method": "not_extracted",
+            "detail": null,
+            "evidence": []
+          },
+          {
+            "field": "headline",
+            "value": "Zephyr Bio raises $25 million Series A",
+            "status": "supported",
+            "method": "freetext",
+            "detail": "content-word overlap 80%",
+            "evidence": []
+          }
+        ],
+        "quote_checks": [],
+        "url_notes": [],
+        "dropped_values": [],
+        "needs_review": false,
+        "review_reasons": []
+      },
+      "input": {
+        "included": [
+          {
+            "article_id": "0cd00740f4af",
+            "url": "https://deltadaily.example.com/tech/zephyr-25m",
+            "chars_available": 249,
+            "chars_sent": 249,
+            "truncated": false
+          }
+        ],
+        "omitted": [],
+        "chars_available": 249,
+        "chars_sent": 249,
+        "truncated": false
+      },
+      "ranking": {
+        "score": 0.804898,
+        "components": [
+          {
+            "name": "recency",
+            "value": 0.7384,
+            "weight": 0.18,
+            "contribution": 0.132914,
+            "detail": "earliest article 2026-12-08T11:00:00+00:00 is 21.0h old (half-life 48h)"
+          },
+          {
+            "name": "relevance",
+            "value": 1.0,
+            "weight": 0.17,
+            "contribution": 0.17,
+            "detail": "LLM relevance 'high'"
+          },
+          {
+            "name": "signal",
+            "value": 0.6664,
+            "weight": 0.06,
+            "contribution": 0.039984,
+            "detail": "best text source 1, 249 chars sent (depth 0.17)"
+          },
+          {
+            "name": "completeness",
+            "value": 0.8,
+            "weight": 0.14,
+            "contribution": 0.112,
+            "detail": "4/5 fields populated"
+          },
+          {
+            "name": "verification",
+            "value": 1.0,
+            "weight": 0.35,
+            "contribution": 0.35,
+            "detail": "grounding support level 'supported'"
+          },
+          {
+            "name": "coverage",
+            "value": 0.0,
+            "weight": 0.1,
+            "contribution": 0.0,
+            "detail": "1 independent source(s) from 1 article(s) / 1 URL(s)"
+          }
+        ],
+        "reference_time": "2026-12-09T08:00:00Z",
+        "date_basis": "earliest_article_date",
+        "independent_sources": 1,
+        "n_urls": 1
+      },
+      "rank": 3,
+      "duplicate_cluster_ids": [],
+      "llm_model": "mock-model"
+    },
+    {
+      "cluster_id": "c_c004bda043",
+      "category": "fundraising",
+      "category_label": "Fundraising",
+      "headline": "Zephyr Bio raises $20 million Series A",
+      "source_title": "Zephyr Bio raises $20M Series A",
+      "data": {
+        "company": "Zephyr Bio",
+        "round": "Series A",
+        "amount": "$20 million",
+        "investors": [
+          "Orchard Partners"
+        ],
+        "summary": null
+      },
+      "source_urls": [
+        "https://alpha-tech.example.com/news/zephyr-20m"
+      ],
+      "cluster_source_urls": [
+        "https://alpha-tech.example.com/news/zephyr-20m"
+      ],
+      "published_at": "2026-12-08T10:00:00Z",
+      "relevance": "high",
+      "relevance_reason": null,
+      "uncertain_claims": [],
+      "needs_review": true,
+      "review_reasons": [
+        "conflicting_record:c_0cd00740f4"
+      ],
+      "grounding": {
+        "scope": "source_text_support_only",
+        "support_level": "supported",
+        "verification_score": 1.0,
+        "checks": [
+          {
+            "field": "company",
+            "value": "Zephyr Bio",
+            "status": "supported",
+            "method": "exact_phrase",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "c004bda0430a",
+                "source_url": "https://alpha-tech.example.com/news/zephyr-20m",
+                "snippet": "Zephyr Bio raises $20M Series A",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "c004bda0430a",
+                "source_url": "https://alpha-tech.example.com/news/zephyr-20m",
+                "snippet": "Zephyr Bio, a Cambridge biotech tools startup, said it raised $20 million in a Series A round led by Orchard Partners.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "round",
+            "value": "Series A",
+            "status": "supported",
+            "method": "canonical_round",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "c004bda0430a",
+                "source_url": "https://alpha-tech.example.com/news/zephyr-20m",
+                "snippet": "Zephyr Bio raises $20M Series A",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "c004bda0430a",
+                "source_url": "https://alpha-tech.example.com/news/zephyr-20m",
+                "snippet": "Zephyr Bio, a Cambridge biotech tools startup, said it raised $20 million in a Series A round led by Orchard Partners.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "amount",
+            "value": "$20 million",
+            "status": "supported",
+            "method": "numeric_amount",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "c004bda0430a",
+                "source_url": "https://alpha-tech.example.com/news/zephyr-20m",
+                "snippet": "Zephyr Bio raises $20M Series A",
+                "match_type": "numeric",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "c004bda0430a",
+                "source_url": "https://alpha-tech.example.com/news/zephyr-20m",
+                "snippet": "Zephyr Bio, a Cambridge biotech tools startup, said it raised $20 million in a Series A round led by Orchard Partners.",
+                "match_type": "numeric",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "investors",
+            "value": [
+              "Orchard Partners"
+            ],
+            "status": "supported",
+            "method": "per_item",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "c004bda0430a",
+                "source_url": "https://alpha-tech.example.com/news/zephyr-20m",
+                "snippet": "Zephyr Bio, a Cambridge biotech tools startup, said it raised $20 million in a Series A round led by Orchard Partners.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "summary",
+            "value": null,
+            "status": "missing",
+            "method": "not_extracted",
+            "detail": null,
+            "evidence": []
+          },
+          {
+            "field": "headline",
+            "value": "Zephyr Bio raises $20 million Series A",
+            "status": "supported",
+            "method": "freetext",
+            "detail": "content-word overlap 100%",
+            "evidence": []
+          }
+        ],
+        "quote_checks": [],
+        "url_notes": [],
+        "dropped_values": [],
+        "needs_review": false,
+        "review_reasons": []
+      },
+      "input": {
+        "included": [
+          {
+            "article_id": "c004bda0430a",
+            "url": "https://alpha-tech.example.com/news/zephyr-20m",
+            "chars_available": 250,
+            "chars_sent": 250,
+            "truncated": false
+          }
+        ],
+        "omitted": [],
+        "chars_available": 250,
+        "chars_sent": 250,
+        "truncated": false
+      },
+      "ranking": {
+        "score": 0.803009,
+        "components": [
+          {
+            "name": "recency",
+            "value": 0.7278,
+            "weight": 0.18,
+            "contribution": 0.131009,
+            "detail": "earliest article 2026-12-08T10:00:00+00:00 is 22.0h old (half-life 48h)"
+          },
+          {
+            "name": "relevance",
+            "value": 1.0,
+            "weight": 0.17,
+            "contribution": 0.17,
+            "detail": "LLM relevance 'high'"
+          },
+          {
+            "name": "signal",
+            "value": 0.6667,
+            "weight": 0.06,
+            "contribution": 0.04,
+            "detail": "best text source 1, 250 chars sent (depth 0.17)"
+          },
+          {
+            "name": "completeness",
+            "value": 0.8,
+            "weight": 0.14,
+            "contribution": 0.112,
+            "detail": "4/5 fields populated"
+          },
+          {
+            "name": "verification",
+            "value": 1.0,
+            "weight": 0.35,
+            "contribution": 0.35,
+            "detail": "grounding support level 'supported'"
+          },
+          {
+            "name": "coverage",
+            "value": 0.0,
+            "weight": 0.1,
+            "contribution": 0.0,
+            "detail": "1 independent source(s) from 1 article(s) / 1 URL(s)"
+          }
+        ],
+        "reference_time": "2026-12-09T08:00:00Z",
+        "date_basis": "earliest_article_date",
+        "independent_sources": 1,
+        "n_urls": 1
+      },
+      "rank": 4,
+      "duplicate_cluster_ids": [],
+      "llm_model": "mock-model"
+    },
+    {
+      "cluster_id": "c_f8caef933c",
+      "category": "company_spotlight",
+      "category_label": "Company Spotlight",
+      "headline": "Orbit Freight targets empty miles for regional fleets",
+      "source_title": "Orbit Freight cuts empty miles for regional fleets",
+      "data": {
+        "company": "Orbit Freight",
+        "what_they_do": "builds route-optimization software for regional trucking fleets",
+        "why_it_matters": "Regional carriers operate on thin margins and have been slow to adopt such tools."
+      },
+      "source_urls": [
+        "https://deltadaily.example.com/tech/orbit-freight"
+      ],
+      "cluster_source_urls": [
+        "https://deltadaily.example.com/tech/orbit-freight"
+      ],
+      "published_at": "2026-12-09T00:00:00Z",
+      "relevance": "medium",
+      "relevance_reason": null,
+      "uncertain_claims": [],
+      "needs_review": false,
+      "review_reasons": [],
+      "grounding": {
+        "scope": "source_text_support_only",
+        "support_level": "supported",
+        "verification_score": 1.0,
+        "checks": [
+          {
+            "field": "company",
+            "value": "Orbit Freight",
+            "status": "supported",
+            "method": "exact_phrase",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "f8caef933c89",
+                "source_url": "https://deltadaily.example.com/tech/orbit-freight",
+                "snippet": "Orbit Freight cuts empty miles for regional fleets",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "f8caef933c89",
+                "source_url": "https://deltadaily.example.com/tech/orbit-freight",
+                "snippet": "Orbit Freight builds route-optimization software for regional trucking fleets.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "what_they_do",
+            "value": "builds route-optimization software for regional trucking fleets",
+            "status": "supported",
+            "method": "freetext+quote",
+            "detail": "content-word overlap 100%",
+            "evidence": [
+              {
+                "article_id": "f8caef933c89",
+                "source_url": "https://deltadaily.example.com/tech/orbit-freight",
+                "snippet": "Orbit Freight builds route-optimization software for regional trucking fleets.",
+                "match_type": "quote_verified",
+                "origin": "llm_quote_verified"
+              }
+            ]
+          },
+          {
+            "field": "why_it_matters",
+            "value": "Regional carriers operate on thin margins and have been slow to adopt such tools.",
+            "status": "supported",
+            "method": "freetext+quote",
+            "detail": "content-word overlap 100%",
+            "evidence": [
+              {
+                "article_id": "f8caef933c89",
+                "source_url": "https://deltadaily.example.com/tech/orbit-freight",
+                "snippet": "Regional carriers, which operate on thin margins, have been slow to adopt such tools, according to industry analysts.",
+                "match_type": "quote_verified",
+                "origin": "llm_quote_verified"
+              }
+            ]
+          },
+          {
+            "field": "headline",
+            "value": "Orbit Freight targets empty miles for regional fleets",
+            "status": "supported",
+            "method": "freetext",
+            "detail": "content-word overlap 86%",
+            "evidence": []
+          }
+        ],
+        "quote_checks": [
+          {
+            "field": "what_they_do",
+            "quote_found": true,
+            "match": "exact",
+            "claimed_url": "https://deltadaily.example.com/tech/orbit-freight",
+            "url_ok": true,
+            "note": null
+          },
+          {
+            "field": "why_it_matters",
+            "quote_found": true,
+            "match": "exact",
+            "claimed_url": "https://deltadaily.example.com/tech/orbit-freight",
+            "url_ok": true,
+            "note": null
+          }
+        ],
+        "url_notes": [],
+        "dropped_values": [],
+        "needs_review": false,
+        "review_reasons": []
+      },
+      "input": {
+        "included": [
+          {
+            "article_id": "f8caef933c89",
+            "url": "https://deltadaily.example.com/tech/orbit-freight",
+            "chars_available": 375,
+            "chars_sent": 375,
+            "truncated": false
+          }
+        ],
+        "omitted": [],
+        "chars_available": 375,
+        "chars_sent": 375,
+        "truncated": false
+      },
+      "ranking": {
+        "score": 0.794362,
+        "components": [
+          {
+            "name": "recency",
+            "value": 0.8909,
+            "weight": 0.18,
+            "contribution": 0.160362,
+            "detail": "earliest article 2026-12-09T00:00:00+00:00 is 8.0h old (half-life 48h)"
+          },
+          {
+            "name": "relevance",
+            "value": 0.6,
+            "weight": 0.17,
+            "contribution": 0.102,
+            "detail": "LLM relevance 'medium'"
+          },
+          {
+            "name": "signal",
+            "value": 0.7,
+            "weight": 0.06,
+            "contribution": 0.042,
+            "detail": "best text source 1, 375 chars sent (depth 0.25)"
+          },
+          {
+            "name": "completeness",
+            "value": 1.0,
+            "weight": 0.14,
+            "contribution": 0.14,
+            "detail": "3/3 fields populated"
+          },
+          {
+            "name": "verification",
+            "value": 1.0,
+            "weight": 0.35,
+            "contribution": 0.35,
+            "detail": "grounding support level 'supported'"
+          },
+          {
+            "name": "coverage",
+            "value": 0.0,
+            "weight": 0.1,
+            "contribution": 0.0,
+            "detail": "1 independent source(s) from 1 article(s) / 1 URL(s)"
+          }
+        ],
+        "reference_time": "2026-12-09T08:00:00Z",
+        "date_basis": "earliest_article_date",
+        "independent_sources": 1,
+        "n_urls": 1
+      },
+      "rank": 5,
+      "duplicate_cluster_ids": [],
+      "llm_model": "mock-model"
+    },
+    {
+      "cluster_id": "c_762c14feda",
+      "category": "startup_hiring",
+      "category_label": "Startups Hiring",
+      "headline": "Gamma Systems is hiring ahead of launch",
+      "source_title": "Gamma Systems is hiring as it nears launch",
+      "data": {
+        "company": "Gamma Systems",
+        "stage": "seed-stage",
+        "notable_roles": [
+          "founding backend engineer",
+          "developer advocate",
+          "head of sales"
+        ],
+        "apply_or_source_url": "https://beta-news.example.org/2026/12/gamma-hiring"
+      },
+      "source_urls": [
+        "https://beta-news.example.org/2026/12/gamma-hiring"
+      ],
+      "cluster_source_urls": [
+        "https://beta-news.example.org/2026/12/gamma-hiring"
+      ],
+      "published_at": "2026-12-07T06:00:00Z",
+      "relevance": "high",
+      "relevance_reason": null,
+      "uncertain_claims": [],
+      "needs_review": false,
+      "review_reasons": [],
+      "grounding": {
+        "scope": "source_text_support_only",
+        "support_level": "supported",
+        "verification_score": 1.0,
+        "checks": [
+          {
+            "field": "company",
+            "value": "Gamma Systems",
+            "status": "supported",
+            "method": "exact_phrase",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "762c14feda67",
+                "source_url": "https://beta-news.example.org/2026/12/gamma-hiring",
+                "snippet": "Gamma Systems is hiring as it nears launch",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "762c14feda67",
+                "source_url": "https://beta-news.example.org/2026/12/gamma-hiring",
+                "snippet": "Gamma Systems is hiring across engineering and go-to-market as the seed-stage company prepares for its public launch early next year, according to a post on its careers page.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "stage",
+            "value": "seed-stage",
+            "status": "supported",
+            "method": "canonical_round",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "762c14feda67",
+                "source_url": "https://beta-news.example.org/2026/12/gamma-hiring",
+                "snippet": "Gamma Systems is hiring across engineering and go-to-market as the seed-stage company prepares for its public launch early next year, according to a post on its careers page.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "notable_roles",
+            "value": [
+              "founding backend engineer",
+              "developer advocate",
+              "head of sales"
+            ],
+            "status": "supported",
+            "method": "per_item",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "762c14feda67",
+                "source_url": "https://beta-news.example.org/2026/12/gamma-hiring",
+                "snippet": "Open roles include a founding backend engineer, a developer advocate and a head of sales, with compensation advertised between $140,000 and $190,000 plus equity.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "762c14feda67",
+                "source_url": "https://beta-news.example.org/2026/12/gamma-hiring",
+                "snippet": "Open roles include a founding backend engineer, a developer advocate and a head of sales, with compensation advertised between $140,000 and $190,000 plus equity.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "762c14feda67",
+                "source_url": "https://beta-news.example.org/2026/12/gamma-hiring",
+                "snippet": "Open roles include a founding backend engineer, a developer advocate and a head of sales, with compensation advertised between $140,000 and $190,000 plus equity.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "apply_or_source_url",
+            "value": "https://beta-news.example.org/2026/12/gamma-hiring",
+            "status": "supported",
+            "method": "cluster_url",
+            "detail": null,
+            "evidence": []
+          },
+          {
+            "field": "headline",
+            "value": "Gamma Systems is hiring ahead of launch",
+            "status": "supported",
+            "method": "freetext",
+            "detail": "content-word overlap 80%",
+            "evidence": []
+          }
+        ],
+        "quote_checks": [],
+        "url_notes": [],
+        "dropped_values": [],
+        "needs_review": false,
+        "review_reasons": []
+      },
+      "input": {
+        "included": [
+          {
+            "article_id": "762c14feda67",
+            "url": "https://beta-news.example.org/2026/12/gamma-hiring",
+            "chars_available": 475,
+            "chars_sent": 475,
+            "truncated": false
+          }
+        ],
+        "omitted": [],
+        "chars_available": 475,
+        "chars_sent": 475,
+        "truncated": false
+      },
+      "ranking": {
+        "score": 0.791038,
+        "components": [
+          {
+            "name": "recency",
+            "value": 0.4858,
+            "weight": 0.18,
+            "contribution": 0.087438,
+            "detail": "earliest article 2026-12-07T06:00:00+00:00 is 50.0h old (half-life 48h)"
+          },
+          {
+            "name": "relevance",
+            "value": 1.0,
+            "weight": 0.17,
+            "contribution": 0.17,
+            "detail": "LLM relevance 'high'"
+          },
+          {
+            "name": "signal",
+            "value": 0.7267,
+            "weight": 0.06,
+            "contribution": 0.0436,
+            "detail": "best text source 1, 475 chars sent (depth 0.32)"
+          },
+          {
+            "name": "completeness",
+            "value": 1.0,
+            "weight": 0.14,
+            "contribution": 0.14,
+            "detail": "4/4 fields populated"
+          },
+          {
+            "name": "verification",
+            "value": 1.0,
+            "weight": 0.35,
+            "contribution": 0.35,
+            "detail": "grounding support level 'supported'"
+          },
+          {
+            "name": "coverage",
+            "value": 0.0,
+            "weight": 0.1,
+            "contribution": 0.0,
+            "detail": "1 independent source(s) from 1 article(s) / 1 URL(s)"
+          }
+        ],
+        "reference_time": "2026-12-09T08:00:00Z",
+        "date_basis": "earliest_article_date",
+        "independent_sources": 1,
+        "n_urls": 1
+      },
+      "rank": 6,
+      "duplicate_cluster_ids": [],
+      "llm_model": "mock-model"
+    },
+    {
+      "cluster_id": "c_05576811c2",
+      "category": "talent_move",
+      "category_label": "Talent / Leadership Moves",
+      "headline": "Quartz Health names Dana Okafor head of product",
+      "source_title": "Quartz Health names head of product",
+      "data": {
+        "person": "Dana Okafor",
+        "previous_role": null,
+        "new_role": "head of product",
+        "summary": "Quartz Health named Dana Okafor as its head of product."
+      },
+      "source_urls": [
+        "https://alpha-tech.example.com/news/quartz-head-of-product"
+      ],
+      "cluster_source_urls": [
+        "https://alpha-tech.example.com/news/quartz-head-of-product"
+      ],
+      "published_at": "2026-12-08T20:00:00Z",
+      "relevance": "medium",
+      "relevance_reason": null,
+      "uncertain_claims": [
+        "Previous title was not disclosed."
+      ],
+      "needs_review": true,
+      "review_reasons": [
+        "llm_flagged_uncertain_claims"
+      ],
+      "grounding": {
+        "scope": "source_text_support_only",
+        "support_level": "supported",
+        "verification_score": 1.0,
+        "checks": [
+          {
+            "field": "person",
+            "value": "Dana Okafor",
+            "status": "supported",
+            "method": "exact_phrase",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "05576811c2ed",
+                "source_url": "https://alpha-tech.example.com/news/quartz-head-of-product",
+                "snippet": "Quartz Health has named Dana Okafor as its head of product, the company said on Thursday.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "previous_role",
+            "value": null,
+            "status": "missing",
+            "method": "not_extracted",
+            "detail": null,
+            "evidence": []
+          },
+          {
+            "field": "new_role",
+            "value": "head of product",
+            "status": "supported",
+            "method": "exact_phrase",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "05576811c2ed",
+                "source_url": "https://alpha-tech.example.com/news/quartz-head-of-product",
+                "snippet": "Quartz Health names head of product",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "05576811c2ed",
+                "source_url": "https://alpha-tech.example.com/news/quartz-head-of-product",
+                "snippet": "Quartz Health has named Dana Okafor as its head of product, the company said on Thursday.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "summary",
+            "value": "Quartz Health named Dana Okafor as its head of product.",
+            "status": "supported",
+            "method": "freetext+quote",
+            "detail": "content-word overlap 100%",
+            "evidence": [
+              {
+                "article_id": "05576811c2ed",
+                "source_url": "https://alpha-tech.example.com/news/quartz-head-of-product",
+                "snippet": "Quartz Health has named Dana Okafor as its head of product, the company said on Thursday.",
+                "match_type": "quote_verified",
+                "origin": "llm_quote_verified"
+              }
+            ]
+          },
+          {
+            "field": "headline",
+            "value": "Quartz Health names Dana Okafor head of product",
+            "status": "supported",
+            "method": "freetext",
+            "detail": "content-word overlap 100%",
+            "evidence": []
+          }
+        ],
+        "quote_checks": [
+          {
+            "field": "summary",
+            "quote_found": true,
+            "match": "exact",
+            "claimed_url": "https://alpha-tech.example.com/news/quartz-head-of-product",
+            "url_ok": true,
+            "note": null
+          }
+        ],
+        "url_notes": [],
+        "dropped_values": [],
+        "needs_review": true,
+        "review_reasons": [
+          "llm_flagged_uncertain_claims"
+        ]
+      },
+      "input": {
+        "included": [
+          {
+            "article_id": "05576811c2ed",
+            "url": "https://alpha-tech.example.com/news/quartz-head-of-product",
+            "chars_available": 243,
+            "chars_sent": 243,
+            "truncated": false
+          }
+        ],
+        "omitted": [],
+        "chars_available": 243,
+        "chars_sent": 243,
+        "truncated": false
+      },
+      "ranking": {
+        "score": 0.748249,
+        "components": [
+          {
+            "name": "recency",
+            "value": 0.8409,
+            "weight": 0.18,
+            "contribution": 0.151361,
+            "detail": "earliest article 2026-12-08T20:00:00+00:00 is 12.0h old (half-life 48h)"
+          },
+          {
+            "name": "relevance",
+            "value": 0.6,
+            "weight": 0.17,
+            "contribution": 0.102,
+            "detail": "LLM relevance 'medium'"
+          },
+          {
+            "name": "signal",
+            "value": 0.6648,
+            "weight": 0.06,
+            "contribution": 0.039888,
+            "detail": "best text source 1, 243 chars sent (depth 0.16)"
+          },
+          {
+            "name": "completeness",
+            "value": 0.75,
+            "weight": 0.14,
+            "contribution": 0.105,
+            "detail": "3/4 fields populated"
+          },
+          {
+            "name": "verification",
+            "value": 1.0,
+            "weight": 0.35,
+            "contribution": 0.35,
+            "detail": "grounding support level 'supported', needs review"
+          },
+          {
+            "name": "coverage",
+            "value": 0.0,
+            "weight": 0.1,
+            "contribution": 0.0,
+            "detail": "1 independent source(s) from 1 article(s) / 1 URL(s)"
+          }
+        ],
+        "reference_time": "2026-12-09T08:00:00Z",
+        "date_basis": "earliest_article_date",
+        "independent_sources": 1,
+        "n_urls": 1
+      },
+      "rank": 7,
+      "duplicate_cluster_ids": [],
+      "llm_model": "mock-model"
+    },
+    {
+      "cluster_id": "c_9b49e56bec",
+      "category": "fundraising",
+      "category_label": "Fundraising",
+      "headline": "Rivet AI closes $5M pre-seed",
+      "source_title": "Rivet AI closes pre-seed round",
+      "data": {
+        "company": "Rivet AI",
+        "round": "pre-seed",
+        "amount": "$5 million",
+        "investors": [
+          "Quartz Angels"
+        ],
+        "summary": null
+      },
+      "source_urls": [
+        "https://beta-news.example.org/2026/12/rivet-pre-seed"
+      ],
+      "cluster_source_urls": [
+        "https://beta-news.example.org/2026/12/rivet-pre-seed"
+      ],
+      "published_at": null,
+      "relevance": "high",
+      "relevance_reason": null,
+      "uncertain_claims": [],
+      "needs_review": false,
+      "review_reasons": [],
+      "grounding": {
+        "scope": "source_text_support_only",
+        "support_level": "supported",
+        "verification_score": 1.0,
+        "checks": [
+          {
+            "field": "company",
+            "value": "Rivet AI",
+            "status": "supported",
+            "method": "exact_phrase",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "9b49e56bec5f",
+                "source_url": "https://beta-news.example.org/2026/12/rivet-pre-seed",
+                "snippet": "Rivet AI closes pre-seed round",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "9b49e56bec5f",
+                "source_url": "https://beta-news.example.org/2026/12/rivet-pre-seed",
+                "snippet": "Rivet AI has closed a $5 million pre-seed round, according to a post on the company's blog.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "round",
+            "value": "pre-seed",
+            "status": "supported",
+            "method": "canonical_round",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "9b49e56bec5f",
+                "source_url": "https://beta-news.example.org/2026/12/rivet-pre-seed",
+                "snippet": "Rivet AI closes pre-seed round",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "9b49e56bec5f",
+                "source_url": "https://beta-news.example.org/2026/12/rivet-pre-seed",
+                "snippet": "Rivet AI has closed a $5 million pre-seed round, according to a post on the company's blog.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "amount",
+            "value": "$5 million",
+            "status": "supported",
+            "method": "numeric_amount",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "9b49e56bec5f",
+                "source_url": "https://beta-news.example.org/2026/12/rivet-pre-seed",
+                "snippet": "Rivet AI has closed a $5 million pre-seed round, according to a post on the company's blog.",
+                "match_type": "numeric",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "investors",
+            "value": [
+              "Quartz Angels"
+            ],
+            "status": "supported",
+            "method": "per_item",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "9b49e56bec5f",
+                "source_url": "https://beta-news.example.org/2026/12/rivet-pre-seed",
+                "snippet": "The round was led by Quartz Angels.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "summary",
+            "value": null,
+            "status": "missing",
+            "method": "not_extracted",
+            "detail": null,
+            "evidence": []
+          },
+          {
+            "field": "headline",
+            "value": "Rivet AI closes $5M pre-seed",
+            "status": "supported",
+            "method": "freetext",
+            "detail": "content-word overlap 100%",
+            "evidence": []
+          }
+        ],
+        "quote_checks": [
+          {
+            "field": "amount",
+            "quote_found": true,
+            "match": "exact",
+            "claimed_url": "https://beta-news.example.org/2026/12/rivet-pre-seed",
+            "url_ok": true,
+            "note": null
+          }
+        ],
+        "url_notes": [],
+        "dropped_values": [],
+        "needs_review": false,
+        "review_reasons": []
+      },
+      "input": {
+        "included": [
+          {
+            "article_id": "9b49e56bec5f",
+            "url": "https://beta-news.example.org/2026/12/rivet-pre-seed",
+            "chars_available": 241,
+            "chars_sent": 241,
+            "truncated": false
+          }
+        ],
+        "omitted": [],
+        "chars_available": 241,
+        "chars_sent": 241,
+        "truncated": false
+      },
+      "ranking": {
+        "score": 0.716856,
+        "components": [
+          {
+            "name": "recency",
+            "value": 0.25,
+            "weight": 0.18,
+            "contribution": 0.045,
+            "detail": "no article has a publication date; neutral score 0.25 used (date not guessed)"
+          },
+          {
+            "name": "relevance",
+            "value": 1.0,
+            "weight": 0.17,
+            "contribution": 0.17,
+            "detail": "LLM relevance 'high'"
+          },
+          {
+            "name": "signal",
+            "value": 0.6643,
+            "weight": 0.06,
+            "contribution": 0.039856,
+            "detail": "best text source 1, 241 chars sent (depth 0.16)"
+          },
+          {
+            "name": "completeness",
+            "value": 0.8,
+            "weight": 0.14,
+            "contribution": 0.112,
+            "detail": "4/5 fields populated"
+          },
+          {
+            "name": "verification",
+            "value": 1.0,
+            "weight": 0.35,
+            "contribution": 0.35,
+            "detail": "grounding support level 'supported'"
+          },
+          {
+            "name": "coverage",
+            "value": 0.0,
+            "weight": 0.1,
+            "contribution": 0.0,
+            "detail": "1 independent source(s) from 1 article(s) / 1 URL(s)"
+          }
+        ],
+        "reference_time": "2026-12-09T08:00:00Z",
+        "date_basis": "missing",
+        "independent_sources": 1,
+        "n_urls": 1
+      },
+      "rank": 8,
+      "duplicate_cluster_ids": [],
+      "llm_model": "mock-model"
+    },
+    {
+      "cluster_id": "c_b1f0ba68b7",
+      "category": "fundraising",
+      "category_label": "Fundraising",
+      "headline": "Pixel Forge lands $18M Series A",
+      "source_title": "Pixel Forge raises $8M seed",
+      "data": {
+        "company": "Pixel Forge",
+        "round": "Series A",
+        "amount": "$18M",
+        "investors": [
+          "Harbor Capital",
+          "Zenith Partners"
+        ],
+        "summary": "Pixel Forge raised $18 million and will open an office in Tokyo."
+      },
+      "source_urls": [
+        "https://alpha-tech.example.com/news/pixel-forge-seed"
+      ],
+      "cluster_source_urls": [
+        "https://alpha-tech.example.com/news/pixel-forge-seed"
+      ],
+      "published_at": "2026-12-09T02:00:00Z",
+      "relevance": "high",
+      "relevance_reason": null,
+      "uncertain_claims": [],
+      "needs_review": true,
+      "review_reasons": [
+        "evidence_quote_not_found:summary",
+        "field_partial:investors",
+        "field_unsupported:amount",
+        "field_unsupported:headline",
+        "field_unsupported:round",
+        "field_unsupported:summary"
+      ],
+      "grounding": {
+        "scope": "source_text_support_only",
+        "support_level": "partial",
+        "verification_score": 0.3571,
+        "checks": [
+          {
+            "field": "company",
+            "value": "Pixel Forge",
+            "status": "supported",
+            "method": "exact_phrase",
+            "detail": null,
+            "evidence": [
+              {
+                "article_id": "b1f0ba68b74d",
+                "source_url": "https://alpha-tech.example.com/news/pixel-forge-seed",
+                "snippet": "Pixel Forge raises $8M seed",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              },
+              {
+                "article_id": "b1f0ba68b74d",
+                "source_url": "https://alpha-tech.example.com/news/pixel-forge-seed",
+                "snippet": "Pixel Forge, a Lisbon game-tools startup, has raised $8 million in seed funding led by Harbor Capital, the company said on Wednesday.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "round",
+            "value": "Series A",
+            "status": "unsupported",
+            "method": "canonical_round",
+            "detail": "['series a'] not found; rounds in text: ['seed']",
+            "evidence": []
+          },
+          {
+            "field": "amount",
+            "value": "$18M",
+            "status": "unsupported",
+            "method": "numeric_amount",
+            "detail": "18,000,000 not found; amounts in text: ['8,000,000']",
+            "evidence": []
+          },
+          {
+            "field": "investors",
+            "value": [
+              "Harbor Capital",
+              "Zenith Partners"
+            ],
+            "status": "partial",
+            "method": "per_item",
+            "detail": "not fully supported: ['Zenith Partners (unsupported)']",
+            "evidence": [
+              {
+                "article_id": "b1f0ba68b74d",
+                "source_url": "https://alpha-tech.example.com/news/pixel-forge-seed",
+                "snippet": "Pixel Forge, a Lisbon game-tools startup, has raised $8 million in seed funding led by Harbor Capital, the company said on Wednesday.",
+                "match_type": "exact_phrase",
+                "origin": "source_text"
+              }
+            ]
+          },
+          {
+            "field": "summary",
+            "value": "Pixel Forge raised $18 million and will open an office in Tokyo.",
+            "status": "unsupported",
+            "method": "freetext",
+            "detail": "numbers not in source text: ['18']; names not in source text: ['Tokyo']; content-word overlap 57%",
+            "evidence": []
+          },
+          {
+            "field": "headline",
+            "value": "Pixel Forge lands $18M Series A",
+            "status": "unsupported",
+            "method": "freetext",
+            "detail": "numbers not in source text: ['18']; names not in source text: ['Series']; content-word overlap 50%",
+            "evidence": []
+          }
+        ],
+        "quote_checks": [
+          {
+            "field": "summary",
+            "quote_found": false,
+            "match": null,
+            "claimed_url": "https://alpha-tech.example.com/news/pixel-forge-seed",
+            "url_ok": false,
+            "note": "quote not found in the source text"
+          }
+        ],
+        "url_notes": [],
+        "dropped_values": [],
+        "needs_review": true,
+        "review_reasons": [
+          "evidence_quote_not_found:summary",
+          "field_partial:investors",
+          "field_unsupported:amount",
+          "field_unsupported:headline",
+          "field_unsupported:round",
+          "field_unsupported:summary"
+        ]
+      },
+      "input": {
+        "included": [
+          {
+            "article_id": "b1f0ba68b74d",
+            "url": "https://alpha-tech.example.com/news/pixel-forge-seed",
+            "chars_available": 246,
+            "chars_sent": 246,
+            "truncated": false
+          }
+        ],
+        "omitted": [],
+        "chars_available": 246,
+        "chars_sent": 246,
+        "truncated": false
+      },
+      "ranking": {
+        "score": 0.639982,
+        "components": [
+          {
+            "name": "recency",
+            "value": 0.917,
+            "weight": 0.18,
+            "contribution": 0.165061,
+            "detail": "earliest article 2026-12-09T02:00:00+00:00 is 6.0h old (half-life 48h)"
+          },
+          {
+            "name": "relevance",
+            "value": 1.0,
+            "weight": 0.17,
+            "contribution": 0.17,
+            "detail": "LLM relevance 'high'"
+          },
+          {
+            "name": "signal",
+            "value": 0.6656,
+            "weight": 0.06,
+            "contribution": 0.039936,
+            "detail": "best text source 1, 246 chars sent (depth 0.16)"
+          },
+          {
+            "name": "completeness",
+            "value": 1.0,
+            "weight": 0.14,
+            "contribution": 0.14,
+            "detail": "5/5 fields populated"
+          },
+          {
+            "name": "verification",
+            "value": 0.3571,
+            "weight": 0.35,
+            "contribution": 0.124985,
+            "detail": "grounding support level 'partial', needs review"
+          },
+          {
+            "name": "coverage",
+            "value": 0.0,
+            "weight": 0.1,
+            "contribution": 0.0,
+            "detail": "1 independent source(s) from 1 article(s) / 1 URL(s)"
+          }
+        ],
+        "reference_time": "2026-12-09T08:00:00Z",
+        "date_basis": "earliest_article_date",
+        "independent_sources": 1,
+        "n_urls": 1
+      },
+      "rank": 9,
+      "duplicate_cluster_ids": [],
+      "llm_model": "mock-model"
+    }
+  ],
+  "filtered_out": [
+    {
+      "cluster_id": "c_c593bba7fd",
+      "source_title": "City FC beat Rovers 3-1",
+      "category": "off_topic",
+      "relevance": "none",
+      "reason": "off_topic",
+      "relevance_reason": "football match report"
+    },
+    {
+      "cluster_id": "c_46449546cb",
+      "source_title": "Acme Furniture opens downtown showroom",
+      "category": "company_spotlight",
+      "relevance": "low",
+      "reason": "below_min_relevance(medium)",
+      "relevance_reason": null
+    }
+  ],
+  "duplicates": [
+    {
+      "cluster_id": "c_85d35cf7ec",
+      "source_title": "Meridian Robotics lands Series A funding",
+      "duplicate_of": "c_af4493279a",
+      "category": "fundraising",
+      "reason": "same fundraising record for 'meridian robotics'"
+    }
+  ],
+  "skipped": [
+    {
+      "cluster_id": "c_e6496c5ff8",
+      "canonical_title": "Delta Bio spins out from university lab",
+      "stage": "input",
+      "code": "no_source_text",
+      "detail": "0 chars of article text available (minimum 200); LLM not called"
+    }
+  ],
+  "failures": [
+    {
+      "cluster_id": "c_32afd7a171",
+      "canonical_title": "Lumen Data launches data catalog",
+      "stage": "validation",
+      "code": "schema_validation",
+      "detail": "fundraising.company: Field required (after 1 repair attempt(s))"
+    },
+    {
+      "cluster_id": "c_01bf028ab8",
+      "canonical_title": "Vexta Pay expands to three markets",
+      "stage": "llm",
+      "code": "llm_http_401",
+      "detail": "scripted error"
+    }
+  ]
+}

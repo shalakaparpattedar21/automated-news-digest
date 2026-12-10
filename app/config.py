@@ -98,6 +98,13 @@ class Settings(BaseModel):
     rank_missing_date_score: float = Field(0.25, ge=0, le=1)
     rank_coverage_cap: int = Field(3, ge=2)  # independent sources at which coverage saturates
 
+    # --- Day 3: publishing ---
+    db_path: str = "data/digest.db"  # SQLite file holding generated editions
+    api_input_root: str = "."  # POST /editions/generate may only read input files under this folder
+    # Used when POST /editions/generate has an empty body, so a browser never has to send a file path.
+    default_day2_path: str | None = None
+    cors_origins: str = ""  # comma-separated origins allowed to call the API from a browser; empty = no CORS headers
+
     log_level: str = "INFO"
 
     @classmethod
