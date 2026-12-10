@@ -45,9 +45,10 @@ News about funding rounds, executive moves and hiring appears in many outlets at
 | Day 2: provider-independent LLM client, strict schemas, extraction with retry/repair | Implemented (tested with mocks only; never run against a live API) |
 | Day 2: text-support grounding, `needs_review`, ranking, reconciliation, `extract` CLI | Implemented |
 | Day 2 test suite (130 tests, offline) | Implemented |
-| Digest generation, FastAPI app, SQLite storage (Day 3) | Not started |
+| Day 3: edition builder (Markdown + JSON), SQLite store, FastAPI `POST /editions/generate` + `GET /editions/latest`, `edition` CLI | Implemented |
+| Day 3 test suite (65 tests, offline) | Implemented |
 
-`fastapi` and `uvicorn` are listed in `requirements.txt` for Day 3 but are not used by any Day 1 or Day 2 code.
+`fastapi` and `uvicorn` are used only by the Day 3 API (`app/api.py`); Day 1 and Day 2 code does not import them.
 
 ## Architecture
 
@@ -80,7 +81,7 @@ Each connector returns a `ConnectorResult` (articles plus a per-source status) a
 | Pydantic v2 | Validated config, `Article` and `StoryCluster` models |
 | python-dotenv | Loads optional `.env` overrides |
 | pytest | Offline test suite using fixtures and `httpx.MockTransport` |
-| FastAPI, uvicorn | Declared for Day 3; unused so far |
+| FastAPI, uvicorn | Day 3 publishing API |
 
 ## Project structure
 
@@ -97,8 +98,10 @@ news-digest/
 │   ├── deduplication/            # url_normalizer.py, similarity.py, clusterer.py
 │   ├── models/                   # article.py, story.py
 │   └── monitoring/metrics.py     # JSON logging, RunStats
-│   └── intelligence/             # Day 2: schemas, llm_client, prompts, extractor, grounding, ranking, reconcile, pipeline
-├── tests/                        # 85 Day 1 + 130 Day 2 tests; fixtures/ holds saved RSS/Atom/HTML and SYNTHETIC Day 2 data
+│   ├── intelligence/             # Day 2: schemas, llm_client, prompts, extractor, grounding, ranking, reconcile, pipeline
+│   ├── publishing/               # Day 3: digest.py (edition JSON + Markdown), store.py (SQLite), service.py
+│   └── api.py                    # Day 3: FastAPI app factory
+├── tests/                        # 85 Day 1 + 130 Day 2 + 65 Day 3 tests; fixtures/ holds saved RSS/Atom/HTML and SYNTHETIC Day 2 data
 ├── benchmarks/
 │   ├── bench_dedup.py            # optimized vs naive benchmark
 │   └── results/                  # BENCHMARK.md, latest.json (committed)
@@ -108,6 +111,7 @@ news-digest/
 ├── data/                         # generated run output (gitignored)
 ├── DAY1.md                       # detailed Day 1 engineering report
 ├── DAY2.md                       # Day 2 design, results, limitations
+├── DAY3.md                       # Day 3 design, API reference, results, limitations
 └── .env.example
 ```
 
@@ -203,6 +207,25 @@ python -m app.cli extract --input tests/fixtures/day2/ingestion.json --mock-llm 
 
 On Windows PowerShell use backticks for line continuation and `\` paths; exact commands are in DAY2.md. A committed copy of that output is `examples/sample_day2_demo.json`. See [DAY2.md](DAY2.md) for design, results and limitations. "Supported" in the output means supported by the article text, not independently verified as true.
 
+## Day 3: editions and publishing API
+
+Build an edition (Markdown + JSON) from a Day 2 file, and save it to SQLite:
+
+```bash
+python -m app.cli edition --input data/day2_demo.json --out-dir data/edition
+```
+
+Start the API and use it:
+
+```bash
+python -m uvicorn app.api:create_app --factory --port 8000
+curl -X POST http://127.0.0.1:8000/editions/generate -H "Content-Type: application/json" -d '{"day2_path":"data/day2_demo.json"}'
+curl http://127.0.0.1:8000/editions/latest              # JSON edition, 404 if none yet
+curl http://127.0.0.1:8000/editions/latest/markdown     # the newsletter
+```
+
+Committed samples: `examples/edition.md` and `examples/edition.json` (built from the synthetic Day 2 demo). Windows PowerShell commands, API reference, design decisions and limitations are in [DAY3.md](DAY3.md).
+
 ## Run the tests
 
 Tests use saved fixtures and mocked HTTP; they need no network or API keys.
@@ -262,4 +285,4 @@ A cluster from the offline demo (abridged):
 
 **Day 2 (done):** see DAY2.md.
 
-**Day 3 (planned):** Markdown and JSON digest (`examples/edition.md`, `examples/edition.json`), FastAPI endpoints `POST /editions/generate` and `GET /editions/latest`, SQLite persistence, and handling of empty ingestion, invalid LLM output and concurrent generation requests.
+**Day 3 (done):** see DAY3.md.
