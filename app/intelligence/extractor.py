@@ -154,6 +154,11 @@ class Extractor:
         prompt, repairs = user, 0
         for attempt in range(s.llm_repair_attempts + 1):
             resp = await self._call(SYSTEM_PROMPT, prompt)
+            print("\n[DEBUG GEMINI RESPONSE]")
+            print("LENGTH:", len(resp.text))
+            print("FULL RESPONSE:")
+            print(repr(resp.text))
+            print("[END DEBUG]\n")
             try:
                 ext = ExtractionAdapter.validate_python(parse_json_object(resp.text))
                 return RawExtraction(ext, docs, info, resp.model or self.client.model, repairs)
