@@ -15,13 +15,13 @@ News about funding rounds, executive moves and hiring appears in many outlets at
 
 | Objective | Day |
 |---|---|
-| Multi-source ingestion with bounded concurrency, retries and failure isolation | 1 (done) |
-| Clean, normalized article records; URL normalization | 1 (done) |
-| Staged deduplication and explainable story clusters | 1 (done) |
-| Run metrics, structured logging, repeatable benchmark | 1 (done) |
-| LLM structured extraction with source-evidence grounding | 2 (planned) |
-| Transparent, configurable ranking | 2 (planned) |
-| Markdown and JSON digest, FastAPI endpoints, SQLite persistence | 3 (planned) |
+| Multi-source ingestion with bounded concurrency, retries and failure isolation | 1 |
+| Clean, normalized article records; URL normalization | 1 |
+| Staged deduplication and explainable story clusters | 1 |
+| Run metrics, structured logging, repeatable benchmark | 1 |
+| LLM structured extraction with source-evidence grounding | 2 |
+| Transparent, configurable ranking | 2 |
+| Markdown and JSON digest, FastAPI endpoints, SQLite persistence | 3 |
 
 ## Current implementation status
 
