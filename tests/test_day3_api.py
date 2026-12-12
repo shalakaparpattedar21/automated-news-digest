@@ -18,6 +18,7 @@ DAY2 = "tests/fixtures/day3/day2_demo.json"
 
 
 def make_client(tmp_path, **kw):
+    kw.setdefault("allow_path_inputs", True)  # path inputs are an opt-in local-tooling feature (see test_live_api.py for the default)
     s = Settings(db_path=str(tmp_path / "api.db"), api_input_root=str(ROOT), llm_backoff_base=0.001, llm_backoff_max=0.01, **kw)
     return TestClient(create_app(s))
 
@@ -37,7 +38,7 @@ def test_generate_from_day2_file_returns_201_with_metadata(client):
     r = client.post("/editions/generate", json={"day2_path": DAY2})
     assert r.status_code == 201
     b = r.json()
-    assert b["edition_id"].startswith("ed_") and b["mode"] == "day2_file" and b["story_count"] == 9 and b["needs_review_count"] == 4
+    assert b["edition_id"].startswith("ed_") and b["mode"] == "imported" and b["story_count"] == 9 and b["needs_review_count"] == 4
     assert b["section_counts"] == {"fundraising": 5, "talent_move": 2, "startup_hiring": 1, "company_spotlight": 1}
     assert b["stats"]["llm"]["input_tokens"] is None and b["stats"]["stories_filtered"] == 2 and b["latest_url"] == "/editions/latest"
 
@@ -78,12 +79,12 @@ def test_generate_via_ingestion_file_and_mock_llm(client):
                                                 "mock_llm_path": "tests/fixtures/day2/llm_script.json", "now": "2026-12-09T08:00:00Z"})
     assert r.status_code == 201, r.text
     b = r.json()
-    assert b["mode"] == "ingestion_file" and b["story_count"] == 9 and b["stats"]["llm"]["requests"] == 17
+    assert b["mode"] == "imported" and b["story_count"] == 9 and b["stats"]["llm"]["requests"] == 17
     assert client.get("/editions/latest").json()["stats"]["extractions_failed"] == 2
 
 
 @pytest.mark.parametrize("body", [
-    {}, {"day2_path": DAY2, "ingestion_path": "x.json"}, {"day2_path": ""}, {"day2_path": DAY2, "mock_llm_path": "x"},
+    {"mode": "demo"}, {"mode": "live", "day2_path": DAY2}, {"mock_llm_path": "x"}, {"day2_path": DAY2, "ingestion_path": "x.json"}, {"day2_path": ""}, {"day2_path": DAY2, "mock_llm_path": "x"},
     {"day2_path": DAY2, "unknown": 1}, {"day2_path": 5}, {"ingestion_path": "x.json", "now": "not-a-date"},
 ])
 def test_invalid_request_bodies_get_422(client, body):
@@ -124,7 +125,7 @@ def test_day2_with_only_failures_is_not_published(tmp_path):
     root = tmp_path / "in"
     root.mkdir()
     (root / "d2.json").write_text(json.dumps(bad))
-    c = TestClient(create_app(Settings(db_path=str(tmp_path / "x.db"), api_input_root=str(root))))
+    c = TestClient(create_app(Settings(db_path=str(tmp_path / "x.db"), api_input_root=str(root), allow_path_inputs=True)))
     r = c.post("/editions/generate", json={"day2_path": "d2.json"})
     assert r.status_code == 422 and r.json()["error"]["code"] == "no_publishable_stories"
     assert c.get("/editions/latest").status_code == 404
@@ -248,23 +249,6 @@ def test_cli_edition_errors_are_clean(tmp_path, args, needle):
 
 
 # ------------------------------------------------------------------ frontend support: default input + CORS
-def test_empty_body_uses_server_configured_default_input(tmp_path):
-    c = make_client(tmp_path, default_day2_path=DAY2)
-    r = c.post("/editions/generate", json={})
-    assert r.status_code == 201 and r.json()["mode"] == "day2_file" and r.json()["story_count"] == 9
-    assert c.get("/editions/latest").json()["edition_id"] == r.json()["edition_id"]
-
-
-def test_empty_body_without_default_is_still_422(client):
-    r = client.post("/editions/generate", json={})
-    assert r.status_code == 422 and r.json()["error"]["code"] == "invalid_request" and r.json()["error"]["details"]
-
-
-def test_default_input_path_is_still_confined_to_input_root(tmp_path):
-    c = make_client(tmp_path, default_day2_path="../outside.json")
-    assert c.post("/editions/generate", json={}).status_code == 400
-
-
 def test_explicit_input_overrides_default(tmp_path):
     c = make_client(tmp_path, default_day2_path="data/nope.json")
     assert c.post("/editions/generate", json={"day2_path": DAY2}).status_code == 201

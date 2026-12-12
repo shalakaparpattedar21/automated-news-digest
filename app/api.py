@@ -5,12 +5,13 @@ The app is built by a factory (no work at import time) so tests can inject setti
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import threading
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -20,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.config import Settings
 from app.publishing.digest import Edition, EditionStats
+from app.publishing.live import RunStatus, run_live
 from app.publishing.service import PublishError, generate_from_day2, load_json_file, resolve_input_path, run_day2
 from app.publishing.store import DuplicateEditionError, EditionStore, StoreError
 
@@ -27,20 +29,27 @@ log = logging.getLogger("api")
 
 
 class GenerateRequest(BaseModel):
-    """Exactly one input: an existing Day 2 result (offline) or a Day 1 ingestion file to run Day 2 on."""
+    """Normal browser use: {"mode": "live"} (default) or {"mode": "fixture"}. The server alone decides which files/credentials are used.
+
+    day2_path / ingestion_path are for local tooling only and are refused unless DIGEST_ALLOW_PATH_INPUTS=true."""
     model_config = ConfigDict(extra="forbid")
 
-    day2_path: str | None = Field(None, min_length=1, description="Path to an existing Day 2 JSON (from `cli extract`)")
-    ingestion_path: str | None = Field(None, min_length=1, description="Path to a Day 1 JSON written with --include-text; Day 2 is run on it")
+    mode: Literal["live", "fixture"] | None = Field(None, description="live (default): real sources + real LLM. fixture: synthetic demo data")
+    day2_path: str | None = Field(None, min_length=1, description="Path to an existing Day 2 JSON (needs DIGEST_ALLOW_PATH_INPUTS)")
+    ingestion_path: str | None = Field(None, min_length=1, description="Path to a Day 1 JSON with text; Day 2 is run on it (needs DIGEST_ALLOW_PATH_INPUTS)")
     mock_llm_path: str | None = Field(None, min_length=1, description="With ingestion_path only: replay a scripted mock LLM (offline demo)")
     now: datetime | None = Field(None, description="With ingestion_path only: ranking reference time (default: current time)")
 
     @model_validator(mode="after")
     def _one_input(self) -> "GenerateRequest":
-        # Neither field is allowed here: the endpoint then falls back to the server-configured default (or answers 422).
         if self.day2_path is not None and self.ingestion_path is not None:
             raise ValueError("provide exactly one of day2_path or ingestion_path")
+        paths = self.day2_path is not None or self.ingestion_path is not None
+        if paths and self.mode is not None:
+            raise ValueError("mode cannot be combined with day2_path/ingestion_path")
         if self.day2_path and (self.mock_llm_path or self.now):
+            raise ValueError("mock_llm_path and now only apply together with ingestion_path")
+        if not paths and (self.mock_llm_path or self.now):
             raise ValueError("mock_llm_path and now only apply together with ingestion_path")
         return self
 
@@ -66,11 +75,14 @@ def _err_details(message: str) -> JSONResponse:
                                                             "details": [{"field": "body", "message": message}]}})
 
 
-def create_app(settings: Settings | None = None, store: EditionStore | None = None) -> FastAPI:
+def create_app(settings: Settings | None = None, store: EditionStore | None = None, *, live_kwargs: dict | None = None) -> FastAPI:
+    """`live_kwargs` (http_transport, llm_transport, llm_client, llm_config) is a test seam; production leaves it empty."""
     settings = settings or Settings.from_env()
     store = store or EditionStore(settings.db_path)
     app = FastAPI(title="News Digest publishing API", version="0.3.0")
     app.state.store, app.state.settings = store, settings
+    status = RunStatus()
+    app.state.status = status
     origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
     if origins:  # only needed when a browser app is served from a different origin than the API
         app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
@@ -94,33 +106,58 @@ def create_app(settings: Settings | None = None, store: EditionStore | None = No
     async def generate(req: GenerateRequest) -> GenerateResponse:
         if not busy.acquire(blocking=False):
             raise PublishError(409, "generation_in_progress", "an edition is already being generated; retry shortly")
+        mode = "imported" if (req.day2_path or req.ingestion_path) else (req.mode or "live")
+        status.start(mode)
         try:
-            root = settings.api_input_root
-            day2_path = req.day2_path
-            if day2_path is None and req.ingestion_path is None:
-                if not settings.default_day2_path:
-                    return _err_details("provide exactly one of day2_path or ingestion_path")  # type: ignore[return-value]
-                day2_path = settings.default_day2_path  # server-side choice; the client never supplies a path
-            if day2_path:
-                mode, day2 = "day2_file", load_json_file(resolve_input_path(day2_path, root))
-            else:
-                ingestion = resolve_input_path(req.ingestion_path, root)  # type: ignore[arg-type]
-                mock = resolve_input_path(req.mock_llm_path, root) if req.mock_llm_path else None
-                mode, day2 = "ingestion_file", await run_day2(ingestion, settings, mock_llm_file=mock, now=req.now)
-            try:
-                gen = generate_from_day2(day2, store)
-            except PublishError as exc:
-                if mode == "ingestion_file" and exc.code == "no_publishable_stories":
-                    raise PublishError(502, "pipeline_failed", exc.message) from None
-                raise
-            except DuplicateEditionError:
-                raise PublishError(409, "edition_exists", "an edition with this id already exists") from None
+            gen = await _generate(req, mode)
+            status.finish()
             ed = gen.edition
-            return GenerateResponse(edition_id=ed.edition_id, generated_at=ed.generated_at, mode=mode,
+            return GenerateResponse(edition_id=ed.edition_id, generated_at=ed.generated_at, mode=ed.mode,
                                     story_count=ed.stats.stories_published, section_counts=ed.counts,
                                     needs_review_count=ed.stats.stories_needs_review, stats=ed.stats)
+        except PublishError as exc:
+            status.finish((exc.code, exc.message))
+            raise
+        except DuplicateEditionError:
+            status.finish(("edition_exists", "an edition with this id already exists"))
+            raise PublishError(409, "edition_exists", "an edition with this id already exists") from None
+        except BaseException as exc:
+            status.finish(("internal_error", type(exc).__name__))
+            raise
         finally:
             busy.release()
+
+    async def _generate(req: GenerateRequest, mode: str):
+        if mode == "live":
+            try:
+                return await asyncio.wait_for(run_live(settings, store, status, **(live_kwargs or {})), settings.live_timeout_seconds)
+            except asyncio.TimeoutError:
+                raise PublishError(504, "generation_timeout",
+                                   f"live generation exceeded {settings.live_timeout_seconds}s and was stopped; nothing was published") from None
+        if mode == "fixture":
+            status.update(stage="publishing")
+            path = Path(settings.default_day2_path or settings.fixture_day2_path)
+            if not path.is_file():
+                raise PublishError(404, "fixture_not_found", "the synthetic fixture file is missing on the server")
+            return generate_from_day2(load_json_file(path), store, mode="fixture")
+        if not settings.allow_path_inputs:
+            raise PublishError(403, "path_inputs_disabled", "file-path inputs are disabled on this server; use mode live or fixture")
+        root = settings.api_input_root
+        if req.day2_path:
+            return generate_from_day2(load_json_file(resolve_input_path(req.day2_path, root)), store)
+        ingestion = resolve_input_path(req.ingestion_path, root)  # type: ignore[arg-type]
+        mock = resolve_input_path(req.mock_llm_path, root) if req.mock_llm_path else None
+        day2 = await run_day2(ingestion, settings, mock_llm_file=mock, now=req.now)
+        try:
+            return generate_from_day2(day2, store)
+        except PublishError as exc:
+            if exc.code == "no_publishable_stories":
+                raise PublishError(502, "pipeline_failed", exc.message) from None
+            raise
+
+    @app.get("/editions/generate/status")
+    def generate_status() -> dict:
+        return status.snapshot()
 
     @app.get("/editions/latest", response_model=Edition)
     def latest() -> Any:
