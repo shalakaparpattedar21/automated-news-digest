@@ -1,5 +1,5 @@
 // The only place that talks to the backend. Components use the EditionContext, never fetch() directly.
-import type { Edition, GenerateResponse } from "./types";
+import type { Edition, GenerateMode, GenerateResponse, GenerateStatus } from "./types";
 
 // "/api" is proxied to FastAPI by Vite (dev + preview). Override with VITE_API_BASE_URL for a direct URL.
 const BASE = (import.meta.env.VITE_API_BASE_URL ?? "/api").replace(/\/+$/, "");
@@ -11,13 +11,9 @@ export class ApiError extends Error {
   }
 }
 
+// Only codes whose server message is not already actionable get a rewrite. Server messages are otherwise shown as-is.
 const FRIENDLY: Record<string, string> = {
-  invalid_request: "Generation is not configured on the server. Set DIGEST_DEFAULT_DAY2_PATH on the backend and restart it.",
   generation_in_progress: "An edition is already being generated. Try again in a moment.",
-  input_not_found: "The server's configured Day 2 input file was not found.",
-  path_not_allowed: "The server's configured input file is outside its allowed folder.",
-  no_publishable_stories: "The source data contains no publishable stories, so no edition was created.",
-  invalid_day2_output: "The server's input file is not a valid Day 2 result.",
   storage_error: "The edition database could not be read or written.",
 };
 
@@ -51,9 +47,14 @@ export async function getLatestEdition(): Promise<Edition | null> {
   }
 }
 
-/** POST /editions/generate with an empty body: the server uses its own configured input (no file paths from the browser). */
-export function generateEdition(): Promise<GenerateResponse> {
+/** POST /editions/generate. The browser only ever sends a mode; the server decides files, sources and credentials. */
+export function generateEdition(mode: GenerateMode = "live"): Promise<GenerateResponse> {
   return request<GenerateResponse>("/editions/generate", {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: "{}",
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode }),
   });
+}
+
+/** GET /editions/generate/status: real stage of the current/last generation. */
+export function getGenerateStatus(): Promise<GenerateStatus> {
+  return request<GenerateStatus>("/editions/generate/status");
 }
