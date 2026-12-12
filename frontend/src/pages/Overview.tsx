@@ -2,10 +2,41 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { EditionGate, EmptyList } from "../components/StateViews";
 import GenerateButton from "../components/GenerateButton";
+import { ModeBadge } from "../components/Badges";
 import Stat from "../components/Stat";
 import StoryRow from "../components/StoryRow";
 import { CATEGORY_META, CATEGORY_ORDER, formatDate } from "../lib/format";
-import type { Edition } from "../api/types";
+import type { Edition, IngestionInfo } from "../api/types";
+
+function SourcesSection({ ing }: { ing: IngestionInfo }) {
+  return (
+    <section aria-label="Live ingestion">
+      <h2 className="font-display text-xl font-semibold">Sources fetched for this edition</h2>
+      <p className="mt-1 text-sm text-muted">
+        {ing.sources_succeeded} of {ing.sources_total} sources loaded · {ing.articles_fetched} articles ({ing.articles_full_text} full text, {ing.articles_feed_text_only} feed text only, {ing.articles_without_text} without text) · {ing.story_clusters} story clusters, {ing.clusters_sent_to_llm} sent to the LLM
+        {ing.clusters_without_usable_text > 0 && `, ${ing.clusters_without_usable_text} skipped for lack of text`}
+        {ing.clusters_deferred_by_cap > 0 && `, ${ing.clusters_deferred_by_cap} older ones deferred by the per-run cap`}
+      </p>
+      <div className="mt-4 overflow-x-auto rounded-xl border border-line bg-paper">
+        <table className="w-full min-w-[30rem] text-left text-sm">
+          <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
+            <tr><th className="px-4 py-2 font-medium">Source</th><th className="px-4 py-2 font-medium">Status</th><th className="px-4 py-2 text-right font-medium">Articles</th><th className="px-4 py-2 text-right font-medium">Full text</th></tr>
+          </thead>
+          <tbody>
+            {ing.sources.map((src) => (
+              <tr key={src.name} className="border-b border-line last:border-0">
+                <td className="px-4 py-2 font-medium text-ink">{src.name}</td>
+                <td className={`px-4 py-2 ${src.ok ? "text-accent-strong" : "text-danger"}`}>{src.ok ? "OK" : `Failed${src.error ? `: ${src.error}` : ""}`}</td>
+                <td className="px-4 py-2 text-right tabular-nums">{src.articles_kept}</td>
+                <td className="px-4 py-2 text-right tabular-nums">{src.articles_full_text}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
 
 function Overview({ edition }: { edition: Edition }) {
   const stories = edition.sections.flatMap((s) => s.stories).sort((a, b) => a.rank - b.rank);
@@ -21,9 +52,9 @@ function Overview({ edition }: { edition: Edition }) {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">Overview</p>
           <h1 className="font-display mt-1 text-3xl font-semibold sm:text-[2.2rem]">Latest edition</h1>
-          <p className="mt-2 text-sm text-muted">Generated {formatDate(edition.generated_at, true)} · <span className="break-all">{edition.edition_id}</span></p>
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted"><ModeBadge mode={edition.mode} /> <span>Generated {formatDate(edition.generated_at, true)} · <span className="break-all">{edition.edition_id}</span></span></p>
         </div>
-        <GenerateButton variant="outline" className="lg:hidden" />
+        <GenerateButton variant="outline" className="w-full sm:w-64 lg:hidden" />
       </header>
 
       <section aria-label="Edition summary" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -60,6 +91,8 @@ function Overview({ edition }: { edition: Edition }) {
         </div>
         <div className="mt-5">{top.length ? top.map((st) => <StoryRow key={st.cluster_id} story={st} />) : <EmptyList title="No stories to show" />}</div>
       </section>
+
+      {edition.ingestion && <SourcesSection ing={edition.ingestion} />}
 
       <section aria-label="Run summary">
         <h2 className="font-display text-xl font-semibold">How this edition was made</h2>

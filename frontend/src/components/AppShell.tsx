@@ -7,6 +7,7 @@ import Logo from "./Logo";
 import GenerateButton from "./GenerateButton";
 import StoryDialog from "./StoryDialog";
 import Toast from "./Toast";
+import { FlaskConical } from "lucide-react";
 
 const NAV = [
   { to: "/overview", label: "Overview", icon: LayoutGrid },
@@ -61,6 +62,12 @@ export default function AppShell() {
           )}
         </header>
 
+        {edition && edition.mode !== "live" && (
+          <div role="note" className="border-b border-line bg-amber-soft px-5 py-2.5 text-center text-sm text-amber sm:px-8">
+            <FlaskConical className="mr-1.5 inline h-4 w-4 align-[-2px]" aria-hidden="true" />
+            {edition.mode === "fixture" ? "Synthetic demo data, not live news. Companies, people and links here are invented." : "This edition was built from an imported file, not a live run."}
+          </div>
+        )}
         <main className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-8 lg:py-12">
           <Outlet />
         </main>
