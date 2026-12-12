@@ -48,8 +48,12 @@ def load_json_file(path: Path) -> object:
 
 
 def generate_from_day2(day2: object, store: EditionStore | None, *, generated_at: datetime | None = None,
-                       edition_id: str | None = None) -> Generated:
-    """Day 2 dict -> edition JSON + Markdown -> (optionally) SQLite. Refuses to publish an empty edition produced by a failed run."""
+                       edition_id: str | None = None, mode: str | None = None) -> Generated:
+    """Day 2 dict -> edition JSON + Markdown -> (optionally) SQLite. Refuses to publish an empty edition produced by a failed run.
+
+    `mode` ("fixture" for the synthetic demo) is stamped on the edition; a live run stamps its own mode before calling."""
+    if mode and isinstance(day2, dict):
+        day2 = {**day2, "mode": mode}
     try:
         ed = build_edition(day2, generated_at=generated_at, edition_id=edition_id)  # type: ignore[arg-type]
     except InvalidDay2Error as exc:

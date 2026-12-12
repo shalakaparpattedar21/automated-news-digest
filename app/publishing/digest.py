@@ -65,6 +65,8 @@ class _D2Result(BaseModel):
     duplicates: list[dict[str, Any]] = Field(default_factory=list)
     skipped: list[dict[str, Any]] = Field(default_factory=list)
     failures: list[dict[str, Any]] = Field(default_factory=list)
+    mode: str | None = None  # set by the live/fixture orchestrators, absent in plain Day 2 files
+    ingestion: dict[str, Any] | None = None
 
 
 def parse_day2(data: Any) -> _D2Result:
@@ -108,6 +110,33 @@ class EditionStats(BaseModel):
     distinct_source_domains: int
     articles_processed: int | None = None  # Day 2 output does not carry the Day 1 article total
     llm: LLMStats
+
+
+class SourceMetric(BaseModel):
+    name: str
+    ok: bool
+    error: str | None = None
+    articles_kept: int = 0
+    articles_full_text: int = 0
+    article_fetch_failures: int = 0
+    duration_s: float | None = None
+
+
+class IngestionInfo(BaseModel):
+    """What was really fetched for a live edition. Every number comes from Day 1 counters, nothing is estimated."""
+    run_id: str | None = None
+    sources_total: int = 0
+    sources_succeeded: int = 0
+    sources_failed: int = 0
+    articles_fetched: int = 0
+    articles_full_text: int = 0
+    articles_feed_text_only: int = 0
+    articles_without_text: int = 0
+    story_clusters: int = 0
+    clusters_without_usable_text: int = 0  # never sent to the LLM
+    clusters_deferred_by_cap: int = 0  # eligible but beyond LIVE_MAX_CLUSTERS (oldest first)
+    clusters_sent_to_llm: int = 0
+    sources: list[SourceMetric] = Field(default_factory=list)
 
 
 class ConflictRef(BaseModel):
@@ -172,6 +201,8 @@ class Edition(BaseModel):
     schema_version: str = EDITION_SCHEMA
     edition_id: str
     generated_at: datetime
+    mode: Literal["live", "fixture", "imported"] = "imported"  # live = real fetch + real LLM; fixture = synthetic demo data
+    ingestion: IngestionInfo | None = None  # live editions only
     scope_note: str = SCOPE_NOTE
     input: EditionInput
     counts: dict[str, int]  # stories per section
@@ -296,6 +327,8 @@ def build_edition(day2: dict, *, generated_at: datetime | None = None, edition_i
 
     return Edition(
         edition_id=edition_id or new_edition_id(generated_at), generated_at=generated_at,
+        mode=res.mode if res.mode in ("live", "fixture") else "imported",
+        ingestion=IngestionInfo.model_validate(res.ingestion) if res.ingestion else None,
         input=EditionInput(day2_schema_version=res.schema_version, day2_run_id=run.get("run_id"),
                            ingestion_run_id=run.get("ingestion_run_id"), ranking_reference_time=run.get("ranking_reference_time"),
                            source_sha256=content_hash(day2)),
