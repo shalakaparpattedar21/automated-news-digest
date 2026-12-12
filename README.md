@@ -2,19 +2,10 @@
 
 **An automated pipeline that collects tech, startup and hiring news from multiple sources, removes duplicates, and groups articles about the same event into explainable story clusters.**
 
-> **Status: work in progress (3-day build). Only Day 1 is complete.**
-> Day 1 (ingestion and deduplication) is implemented and tested. LLM extraction, ranking, the digest generator and the FastAPI service are planned for Days 2 and 3 and **do not exist yet**.
 
 ## Overview
 
 The project is built for an AI Engineer Intern technical assessment. The full goal is a system that turns raw news feeds into a publication-ready digest with four sections: Fundraising, Talent / Leadership Moves, Startups Hiring, and Company Spotlight.
-
-What works today (Day 1):
-
-- Collects articles from RSS/Atom feeds and an HTML blog, with a shared async HTTP client.
-- Extracts clean article text and normalizes every article into one record format.
-- Removes exact duplicate URLs, then clusters articles that cover the same story using fuzzy title matching, with safeguards against merging distinct events.
-- Emits per-run statistics and structured logs, and writes a JSON file of clusters that Day 2 will consume directly.
 
 ## Problem statement
 
@@ -118,16 +109,6 @@ news-digest/
 └── .env.example
 ```
 
-## Day 1 implementation details
-
-A short summary; see [DAY1.md](DAY1.md) for rationale and measurements.
-
-- **Fetching:** one shared `AsyncClient`, a global and a per-host semaphore, retries with exponential backoff and jitter for transient failures only, `Retry-After` honoured, and each URL downloaded at most once per run (failures cached too).
-- **Text:** RSS descriptions are not treated as full text. Each article records where its text came from (`full_article`, `feed_content`, `feed_summary`, `none`).
-- **Dates:** a missing publication date stays `None` rather than being guessed.
-- **Deduplication:** exact normalized-URL match, then title normalization, candidate blocking, RapidFuzz scoring with conflict vetoes (amount, funding round, event type, named entities), and union-find clustering that refuses transitive merges between unrelated articles.
-- **Observability:** a run ID, per-source status, stage timings, counters and dedup statistics, with JSON logs that redact secret-like fields.
-
 ## Installation
 
 Requires Python 3.11 or newer.
@@ -191,43 +172,7 @@ python -m app.cli ingest --sources sources.toml --out data/ingestion.json
 
 Useful flags: `--max-items N` (cap every source), `--include-text` (write full article text into the JSON instead of a preview). The process exits with code 2 if every source failed.
 
-## Day 2: extraction, grounding and ranking
 
-Day 2 reads Day 1 JSON, so ingestion must be run with `--include-text` (otherwise `extract` stops with an explanatory error):
-
-```bash
-python -m app.cli ingest --include-text --sources sources.toml --out data/ingestion.json
-export LLM_PROVIDER=openai LLM_API_KEY=... LLM_MODEL=...   # or anthropic; see .env.example
-python -m app.cli extract --input data/ingestion.json --out data/day2.json
-```
-
-Offline demo (no network, no key; mocked LLM replies over **synthetic** clusters, including deliberate failures and hallucinations):
-
-```bash
-python -m app.cli extract --input tests/fixtures/day2/ingestion.json --mock-llm tests/fixtures/day2/llm_script.json \
-  --out data/day2_demo.json --now 2026-12-09T08:00:00Z
-```
-
-On Windows PowerShell use backticks for line continuation and `\` paths; exact commands are in DAY2.md. A committed copy of that output is `examples/sample_day2_demo.json`. See [DAY2.md](DAY2.md) for design, results and limitations. "Supported" in the output means supported by the article text, not independently verified as true.
-
-## Day 3: editions and publishing API
-
-Build an edition (Markdown + JSON) from a Day 2 file, and save it to SQLite:
-
-```bash
-python -m app.cli edition --input data/day2_demo.json --out-dir data/edition
-```
-
-Start the API and use it:
-
-```bash
-python -m uvicorn app.api:create_app --factory --port 8000
-curl -X POST http://127.0.0.1:8000/editions/generate -H "Content-Type: application/json" -d '{"day2_path":"data/day2_demo.json"}'
-curl http://127.0.0.1:8000/editions/latest              # JSON edition, 404 if none yet
-curl http://127.0.0.1:8000/editions/latest/markdown     # the newsletter
-```
-
-Committed samples: `examples/edition.md` and `examples/edition.json` (built from the synthetic Day 2 demo). Windows PowerShell commands, API reference, design decisions and limitations are in [DAY3.md](DAY3.md).
 
 ## Live end-to-end generation (real news + Gemini)
 
@@ -295,19 +240,4 @@ A cluster from the offline demo (abridged):
 
 `similarity_score` is the weakest accepted link inside the cluster (`null` for single-article stories). Article objects inside a cluster carry `text_source`, `text_chars` and a short `text_preview`. The Acme, Beta and Gamma companies in the demo data are fictional.
 
-## Known limitations
 
-- Deduplication has been evaluated on synthetic data only. Real-world precision and recall need further evaluation.
-- Candidate blocking can miss pairs that exhaustive comparison would find (about 0.8% of true pairs in the 5,000-article synthetic run).
-- Overall recall is deliberately conservative: reworded headlines with little shared structure are kept as separate stories.
-- Entity-based vetoes rely on capitalization in headlines.
-- HTML extraction depends on page layout; selectors may need updating when a site changes.
-- Live coverage has been exercised against the four configured sources only.
-- Several articles from different outlets are grouped as one story, but this is not proof of independent reporting. Day 2 ranking discounts verbatim copies and same-domain articles only; rewrites of one press release still count as independent.
-- Day 2 LLM adapters have only been tested against mocked HTTP, never a live provider. See DAY2.md for the full list of Day 2 limitations.
-
-## Roadmap
-
-**Day 2 (done):** see DAY2.md.
-
-**Day 3 (done):** see DAY3.md.
