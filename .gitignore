@@ -1,9 +1,33 @@
+# Python environments and caches
 .venv/
+venv/
+env/
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets and local configuration
 .env
-/data/
-data/*.db
-benchmarks/results/*.tmp
+.env.*
+!.env.example
+
+# IDE / OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Local logs and generated run outputs (committed samples live in examples/ and benchmarks/results/)
 *.log
+logs/
+data/*.json
+data/*.db
+data/*.sqlite*
+benchmarks/results/*.tmp

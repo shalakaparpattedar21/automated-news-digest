@@ -102,14 +102,20 @@ class Settings(BaseModel):
     db_path: str = "data/digest.db"  # SQLite file holding generated editions
     api_input_root: str = "."  # POST /editions/generate may only read input files under this folder
     # Used when POST /editions/generate has an empty body, so a browser never has to send a file path.
-    default_day2_path: str | None = None
+    default_day2_path: str | None = None  # fixture mode ONLY: overrides fixture_day2_path; never used by live mode
+    fixture_day2_path: str = "tests/fixtures/day3/day2_demo.json"  # synthetic demo edition (server-side choice)
+    allow_path_inputs: bool = False  # lets API clients send day2_path / ingestion_path; keep false for browser-facing deployments
+    sources_path: str = "sources.toml"
+    live_max_clusters: int = 30  # cap on LLM calls per live edition (newest eligible stories first)
+    live_timeout_seconds: float = 600  # overall wall-clock budget for one live generation
     cors_origins: str = ""  # comma-separated origins allowed to call the API from a browser; empty = no CORS headers
 
     log_level: str = "INFO"
 
     @classmethod
     def from_env(cls) -> "Settings":
-        load_dotenv()
+        if os.environ.get("DIGEST_NO_DOTENV") != "1":  # tests/CI set this so a developer's .env can never leak in
+            load_dotenv()
         data = {}
         for field in cls.model_fields:
             raw = os.environ.get(f"{ENV_PREFIX}{field.upper()}")

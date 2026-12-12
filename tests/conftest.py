@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 from pathlib import Path
 
 import httpx
@@ -9,6 +10,12 @@ import pytest
 from app.config import Settings
 
 FIXTURES = Path(__file__).parent / "fixtures"
+
+# The test suite must never pick up real credentials (from the shell or a developer's .env) and must never call a real LLM.
+# Scrubbed here at import time, before any test or subprocess starts; subprocess tests inherit this environment.
+os.environ["DIGEST_NO_DOTENV"] = "1"
+for _k in [k for k in os.environ if k.startswith(("LLM_", "GEMINI_"))]:
+    del os.environ[_k]
 
 
 def fixture_bytes(name: str) -> bytes:
