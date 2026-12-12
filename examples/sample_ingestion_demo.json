@@ -1,0 +1,389 @@
+{
+  "run": {
+    "run_id": "20261209T050037Z-5b9e14",
+    "started_at": "2026-12-09T05:00:37.517613+00:00",
+    "total_seconds": 0.9382,
+    "stage_seconds": {
+      "fetch_and_extract": 0.9351,
+      "boilerplate_cleanup": 0.0003,
+      "deduplicate": 0.002
+    },
+    "counters": {
+      "sources_total": 5,
+      "sources_succeeded": 3,
+      "articles_fetched": 10,
+      "articles_full_text": 5,
+      "article_fetch_failures": 3,
+      "rejected_invalid_url": 1,
+      "rejected_missing_url": 1,
+      "rejected_missing_title": 1,
+      "rejected_empty_content": 1,
+      "sources_failed": 2,
+      "articles_feed_text_only": 3,
+      "articles_without_text": 2,
+      "articles_without_date": 2,
+      "boilerplate_lines_removed": 0,
+      "exact_duplicates_removed": 1,
+      "similarity_comparisons": 2,
+      "story_clusters": 8,
+      "multi_article_clusters": 1
+    },
+    "http": {
+      "http_requests": 15,
+      "cache_hits": 0,
+      "retries": 2,
+      "failed_urls": 4,
+      "ok_urls": 9
+    },
+    "dedup": {
+      "articles_in": 10,
+      "exact_duplicates_removed": 1,
+      "unique_articles": 9,
+      "candidate_pairs": 2,
+      "pairs_evaluated": 2,
+      "fuzzy_comparisons": 2,
+      "lead_comparisons": 1,
+      "guard_pairs_evaluated": 0,
+      "pairs_matched": 1,
+      "pairs_vetoed": 0,
+      "merges_blocked_by_guard": 0,
+      "merges_blocked_by_size": 0,
+      "clusters": 8,
+      "multi_article_clusters": 1,
+      "seconds_exact": 0.0,
+      "seconds_features": 0.0014,
+      "seconds_blocking_and_scoring": 0.0002,
+      "seconds_clustering": 0.0002
+    },
+    "sources": [
+      {
+        "name": "Alpha Tech",
+        "type": "rss",
+        "url": "https://alpha.example.com/feed.xml",
+        "ok": true,
+        "error": null,
+        "duration_s": 0.043,
+        "items_seen": 7,
+        "articles_kept": 4,
+        "articles_full_text": 3,
+        "article_fetch_failures": 2,
+        "rejected": {
+          "invalid_url": 1,
+          "missing_url": 1,
+          "missing_title": 1
+        }
+      },
+      {
+        "name": "Beta News",
+        "type": "rss",
+        "url": "https://beta.example.org/atom.xml",
+        "ok": true,
+        "error": null,
+        "duration_s": 0.024,
+        "items_seen": 3,
+        "articles_kept": 3,
+        "articles_full_text": 0,
+        "article_fetch_failures": 0,
+        "rejected": {}
+      },
+      {
+        "name": "Example Blog",
+        "type": "html",
+        "url": "https://blog.example.net/blog",
+        "ok": true,
+        "error": null,
+        "duration_s": 0.089,
+        "items_seen": 4,
+        "articles_kept": 3,
+        "articles_full_text": 2,
+        "article_fetch_failures": 1,
+        "rejected": {
+          "empty_content": 1
+        }
+      },
+      {
+        "name": "Always Down",
+        "type": "rss",
+        "url": "https://down.example.com/feed.xml",
+        "ok": false,
+        "error": "feed_fetch_failed:http_503",
+        "duration_s": 0.934,
+        "items_seen": 0,
+        "articles_kept": 0,
+        "articles_full_text": 0,
+        "article_fetch_failures": 0,
+        "rejected": {}
+      },
+      {
+        "name": "Garbled Feed",
+        "type": "rss",
+        "url": "https://garbled.example.com/feed.xml",
+        "ok": false,
+        "error": "malformed_feed:no_feed_version",
+        "duration_s": 0.023,
+        "items_seen": 0,
+        "articles_kept": 0,
+        "articles_full_text": 0,
+        "article_fetch_failures": 0,
+        "rejected": {}
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "cluster_id": "c_13fe5dddd8",
+      "canonical_title": "Acme Robotics raises $12M Series A",
+      "source_urls": [
+        "http://alpha.example.com/2026/12/08/acme-raises",
+        "https://beta.example.org/news/acme-series-a",
+        "https://www.alpha.example.com/2026/12/08/acme-raises/?utm_source=rss&utm_medium=feed&fbclid=abc"
+      ],
+      "source_names": [
+        "Alpha Tech",
+        "Beta News"
+      ],
+      "n_articles": 2,
+      "n_exact_duplicates_merged": 1,
+      "matching_method": "exact_url+title_fuzzy+lead",
+      "similarity_score": 77.8,
+      "links": [
+        {
+          "article_a": "59157e204a3b",
+          "article_b": "a65cc8bc663e",
+          "score": 77.8,
+          "method": "title_fuzzy+lead",
+          "reason": "borderline title 77.8; lead text 83.9 >= 70; 2 shared distinctive tokens"
+        }
+      ],
+      "reason": "borderline title 77.8; lead text 83.9 >= 70; 2 shared distinctive tokens",
+      "articles": [
+        {
+          "article_id": "59157e204a3b",
+          "title": "Acme Robotics raises $12M Series A",
+          "url": "https://www.alpha.example.com/2026/12/08/acme-raises/?utm_source=rss&utm_medium=feed&fbclid=abc",
+          "normalized_url": "https://alpha.example.com/2026/12/08/acme-raises",
+          "published_at": "2026-12-08T14:00:00Z",
+          "source_name": "Alpha Tech",
+          "text_source": "feed_content",
+          "text_chars": 634,
+          "text_preview": "Acme Robotics, a San Francisco startup building warehouse automation software, said on Tuesday that it has raised $12 million in a Series A round led by Northwind Ventures.\n\nThe company plans to use the new capital to double its engineering"
+        },
+        {
+          "article_id": "a65cc8bc663e",
+          "title": "Acme Robotics lands $12 million Series A",
+          "url": "https://beta.example.org/news/acme-series-a",
+          "normalized_url": "https://beta.example.org/news/acme-series-a",
+          "published_at": "2026-12-08T10:00:00Z",
+          "source_name": "Beta News",
+          "text_source": "feed_summary",
+          "text_chars": 128,
+          "text_preview": "Warehouse automation startup Acme Robotics closed a $12 million Series A led by Northwind Ventures, the company said on Tuesday."
+        }
+      ]
+    },
+    {
+      "cluster_id": "c_35efda2b52",
+      "canonical_title": "Empty post",
+      "source_urls": [
+        "https://blog.example.net/blog/post-empty"
+      ],
+      "source_names": [
+        "Example Blog"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "no other article matched above thresholds",
+      "articles": [
+        {
+          "article_id": "35efda2b5291",
+          "title": "Empty post",
+          "url": "https://blog.example.net/blog/post-empty",
+          "normalized_url": "https://blog.example.net/blog/post-empty",
+          "published_at": null,
+          "source_name": "Example Blog",
+          "text_source": "none",
+          "text_chars": 0,
+          "text_preview": ""
+        }
+      ]
+    },
+    {
+      "cluster_id": "c_45f0c64340",
+      "canonical_title": "Post two: lessons from our seed round",
+      "source_urls": [
+        "https://blog.example.net/blog/post-two/"
+      ],
+      "source_names": [
+        "Example Blog"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "no other article matched above thresholds",
+      "articles": [
+        {
+          "article_id": "45f0c6434063",
+          "title": "Post two: lessons from our seed round",
+          "url": "https://blog.example.net/blog/post-two/",
+          "normalized_url": "https://blog.example.net/blog/post-two",
+          "published_at": "2026-12-03T00:00:00Z",
+          "source_name": "Example Blog",
+          "text_source": "full_article",
+          "text_chars": 669,
+          "text_preview": "Post two: lessons from our seed round\nAcme Robotics, a San Francisco startup building warehouse automation software, said on Tuesday that it has raised $12 million in a Series A round led by Northwind Ventures.\nThe company plans to use the "
+        }
+      ]
+    },
+    {
+      "cluster_id": "c_4d54fa1100",
+      "canonical_title": "Post one: how we hire early engineers",
+      "source_urls": [
+        "https://blog.example.net/blog/post-one?utm_source=home"
+      ],
+      "source_names": [
+        "Example Blog"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "no other article matched above thresholds",
+      "articles": [
+        {
+          "article_id": "4d54fa110075",
+          "title": "Post one: how we hire early engineers",
+          "url": "https://blog.example.net/blog/post-one?utm_source=home",
+          "normalized_url": "https://blog.example.net/blog/post-one",
+          "published_at": "2026-12-04T00:00:00Z",
+          "source_name": "Example Blog",
+          "text_source": "full_article",
+          "text_chars": 661,
+          "text_preview": "Post one: how we hire early engineers\nGamma Systems is hiring across engineering and go-to-market as the seed-stage company prepares for its public launch early next year, according to a post on its careers page.\nOpen roles include a foundi"
+        }
+      ]
+    },
+    {
+      "cluster_id": "c_9292d1f02b",
+      "canonical_title": "Gamma Systems opens roles in Berlin and Lisbon",
+      "source_urls": [
+        "https://beta.example.org/news/gamma-roles"
+      ],
+      "source_names": [
+        "Beta News"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "no other article matched above thresholds",
+      "articles": [
+        {
+          "article_id": "9292d1f02bd5",
+          "title": "Gamma Systems opens roles in Berlin and Lisbon",
+          "url": "https://beta.example.org/news/gamma-roles",
+          "normalized_url": "https://beta.example.org/news/gamma-roles",
+          "published_at": "2026-12-06T08:00:00Z",
+          "source_name": "Beta News",
+          "text_source": "none",
+          "text_chars": 0,
+          "text_preview": ""
+        }
+      ]
+    },
+    {
+      "cluster_id": "c_b2739d9868",
+      "canonical_title": "Gamma Systems is hiring as it nears launch",
+      "source_urls": [
+        "https://alpha.example.com/stories/gamma-hiring"
+      ],
+      "source_names": [
+        "Alpha Tech"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "no other article matched above thresholds",
+      "articles": [
+        {
+          "article_id": "b2739d9868ab",
+          "title": "Gamma Systems is hiring as it nears launch",
+          "url": "https://alpha.example.com/stories/gamma-hiring",
+          "normalized_url": "https://alpha.example.com/stories/gamma-hiring",
+          "published_at": null,
+          "source_name": "Alpha Tech",
+          "text_source": "full_article",
+          "text_chars": 666,
+          "text_preview": "Gamma Systems is hiring as it nears launch\nGamma Systems is hiring across engineering and go-to-market as the seed-stage company prepares for its public launch early next year, according to a post on its careers page.\nOpen roles include a f"
+        }
+      ]
+    },
+    {
+      "cluster_id": "c_c15f0368a3",
+      "canonical_title": "Beta Labs hires former Google VP as CTO",
+      "source_urls": [
+        "https://alpha.example.com/2026/12/07/beta-hires"
+      ],
+      "source_names": [
+        "Alpha Tech"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "no other article matched above thresholds",
+      "articles": [
+        {
+          "article_id": "c15f0368a37c",
+          "title": "Beta Labs hires former Google VP as CTO",
+          "url": "https://alpha.example.com/2026/12/07/beta-hires",
+          "normalized_url": "https://alpha.example.com/2026/12/07/beta-hires",
+          "published_at": "2026-12-07T09:30:00Z",
+          "source_name": "Alpha Tech",
+          "text_source": "full_article",
+          "text_chars": 693,
+          "text_preview": "Beta Labs hires former Google VP as CTO\nBeta Labs has appointed Priya Raman, previously a vice president of engineering at Google Cloud, as its new chief technology officer, the company confirmed on Monday.\nRaman will lead a 60-person platf"
+        }
+      ]
+    },
+    {
+      "cluster_id": "c_ea00a727a2",
+      "canonical_title": "Delta Bio spins out from university lab",
+      "source_urls": [
+        "https://beta.example.org/news/delta-bio"
+      ],
+      "source_names": [
+        "Beta News"
+      ],
+      "n_articles": 1,
+      "n_exact_duplicates_merged": 0,
+      "matching_method": "singleton",
+      "similarity_score": null,
+      "links": [],
+      "reason": "no other article matched above thresholds",
+      "articles": [
+        {
+          "article_id": "ea00a727a272",
+          "title": "Delta Bio spins out from university lab",
+          "url": "https://beta.example.org/news/delta-bio",
+          "normalized_url": "https://beta.example.org/news/delta-bio",
+          "published_at": "2026-12-05T08:00:00Z",
+          "source_name": "Beta News",
+          "text_source": "feed_summary",
+          "text_chars": 27,
+          "text_preview": "Delta Bio is a new company."
+        }
+      ]
+    }
+  ],
+  "blocked_merges": []
+}

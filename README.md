@@ -46,7 +46,8 @@ News about funding rounds, executive moves and hiring appears in many outlets at
 | Day 2: text-support grounding, `needs_review`, ranking, reconciliation, `extract` CLI | Implemented |
 | Day 2 test suite (130 tests, offline) | Implemented |
 | Day 3: edition builder (Markdown + JSON), SQLite store, FastAPI `POST /editions/generate` + `GET /editions/latest`, `edition` CLI | Implemented |
-| Day 3 test suite (65 tests, offline) | Implemented |
+| Day 3 test suite (70 tests, offline) | Implemented |
+| Web frontend "Startup Signal" (React + TypeScript + Vite + Tailwind) in `frontend/` | Implemented; see FRONTEND.md |
 
 `fastapi` and `uvicorn` are used only by the Day 3 API (`app/api.py`); Day 1 and Day 2 code does not import them.
 
@@ -101,7 +102,7 @@ news-digest/
 │   ├── intelligence/             # Day 2: schemas, llm_client, prompts, extractor, grounding, ranking, reconcile, pipeline
 │   ├── publishing/               # Day 3: digest.py (edition JSON + Markdown), store.py (SQLite), service.py
 │   └── api.py                    # Day 3: FastAPI app factory
-├── tests/                        # 85 Day 1 + 130 Day 2 + 65 Day 3 tests; fixtures/ holds saved RSS/Atom/HTML and SYNTHETIC Day 2 data
+├── tests/                        # 85 Day 1 + 130 Day 2 + 70 Day 3 tests; fixtures/ holds saved RSS/Atom/HTML and SYNTHETIC Day 2 data
 ├── benchmarks/
 │   ├── bench_dedup.py            # optimized vs naive benchmark
 │   └── results/                  # BENCHMARK.md, latest.json (committed)
@@ -111,6 +112,8 @@ news-digest/
 ├── data/                         # generated run output (gitignored)
 ├── DAY1.md                       # detailed Day 1 engineering report
 ├── DAY2.md                       # Day 2 design, results, limitations
+├── FRONTEND.md                   # frontend setup, architecture, limitations
+├── frontend/                     # React + TypeScript + Vite demo UI (Startup Signal)
 ├── DAY3.md                       # Day 3 design, API reference, results, limitations
 └── .env.example
 ```
@@ -225,6 +228,28 @@ curl http://127.0.0.1:8000/editions/latest/markdown     # the newsletter
 ```
 
 Committed samples: `examples/edition.md` and `examples/edition.json` (built from the synthetic Day 2 demo). Windows PowerShell commands, API reference, design decisions and limitations are in [DAY3.md](DAY3.md).
+
+## Live end-to-end generation (real news + Gemini)
+
+`POST /editions/generate` now defaults to **live mode**: real sources from `sources.toml`, Gemini structured extraction, Day 2 grounding and ranking, SQLite, and the React UI. **Fixture mode** (`{"mode":"fixture"}`) keeps the synthetic, no-network demo. There is no silent fallback between them. Config (`GEMINI_API_KEY`, `GEMINI_MODEL`), Windows PowerShell commands, troubleshooting, what is real vs unavailable, and limitations are in **[LIVE.md](LIVE.md)**. Live mode is covered by offline tests with mocked HTTP/Gemini; it has not been verified against the real Gemini API or real news sites by the author of this change.
+
+## Web frontend
+
+`frontend/` is a small React + TypeScript app (Startup Signal) that reads `GET /editions/latest` and triggers `POST /editions/generate`. Backend (PowerShell, project root):
+
+```powershell
+python -m uvicorn app.api:create_app --factory --port 8000
+```
+
+Frontend (second window):
+
+```powershell
+cd frontend
+npm install
+npm run dev        # http://localhost:5173
+```
+
+Details, architecture and limitations are in [FRONTEND.md](FRONTEND.md).
 
 ## Run the tests
 

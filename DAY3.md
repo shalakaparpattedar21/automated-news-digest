@@ -52,7 +52,9 @@ Start: `python -m uvicorn app.api:create_app --factory --port 8000`. Interactive
 
 ### POST /editions/generate  → 201
 
-Body (exactly one input):
+> **Updated for live generation, see [LIVE.md](LIVE.md).** The normal body is `{"mode": "live"}` (default, also for `{}`) or `{"mode": "fixture"}`. The server alone chooses sources, files and credentials. The path inputs below are refused with 403 `path_inputs_disabled` unless `DIGEST_ALLOW_PATH_INPUTS=true`, and their `mode` in the response is `imported`.
+
+Body (path inputs, local tooling only):
 
 | Field | Meaning |
 |---|---|
@@ -66,6 +68,10 @@ Response: `edition_id`, `generated_at`, `mode`, `story_count`, `section_counts`,
 | Status | Code | When |
 |---|---|---|
 | 201 | | edition generated and stored |
+| 403 | `path_inputs_disabled` | `day2_path`/`ingestion_path` sent while `DIGEST_ALLOW_PATH_INPUTS` is false |
+| 503 | `llm_not_configured` (live) | no Gemini credentials; no fixture fallback |
+| 502 | `no_sources_available`, `no_articles`, `no_usable_text`, `llm_auth_failed`, `llm_unavailable`, `pipeline_failed` (live) | see LIVE.md |
+| 504 | `generation_timeout` (live) | exceeded `DIGEST_LIVE_TIMEOUT_SECONDS` |
 | 400 | `path_not_allowed` | path outside the input root |
 | 404 | `input_not_found` | file does not exist |
 | 409 | `generation_in_progress` | another generation is running |
@@ -145,13 +151,21 @@ Samples: `examples/edition.md`, `examples/edition.json` (built with `--generated
 
 ## Tests
 
-`python -m pytest` → 280 passed (Day 1: 85, Day 2: 130, Day 3: 65), offline, no API key.
+`python -m pytest` → 285 passed (Day 1: 85, Day 2: 130, Day 3: 70), offline, no API key.
 
 - `tests/test_day3_digest.py` (22): section order and grouping, ranking preserved (also when input shuffled), exact URLs (with query strings), `needs_review`/reasons, conflicts, unsupported values hidden from Markdown but kept in JSON, headline fallback, per-category rendering, missing date omitted, stats, null usage, usage passthrough, empty sections, empty edition, Markdown injection, invalid Day 2 input, id uniqueness.
-- `tests/test_day3_store.py` (9): round trip, latest ordering, restart, duplicate id, rollback, parameterized SQL, unopenable/corrupt database, schema.
-- `tests/test_day3_api.py` (34): both endpoints, 404 before any edition, restart persistence, ingestion mode with mock LLM, 422/404/400/503/502/409 cases, path traversal, concurrency lock, CLI (files, store, reproducibility, `--no-store`, clean errors).
+- `tests/test_day3_store.py` (10): round trip, latest ordering, restart, duplicate id, rollback, parameterized SQL, unopenable/corrupt database, schema.
+- `tests/test_day3_api.py` (38): both endpoints, 404 before any edition, restart persistence, ingestion mode with mock LLM, 422/404/400/503/502/409 cases, path traversal, concurrency lock, CLI (files, store, reproducibility, `--no-store`, clean errors).
 
 Fixtures: `tests/fixtures/day3/day2_demo.json` is the synthetic Day 2 demo output.
+
+## Support added for the web frontend
+
+Two small, opt-in settings so a browser app can use the API without sending file paths (see FRONTEND.md):
+
+- `DIGEST_DEFAULT_DAY2_PATH`: **superseded.** It now only overrides the file used by `{"mode": "fixture"}`; an empty body `{}` means live mode and never uses it (LIVE.md).
+- `DIGEST_CORS_ORIGINS`: comma-separated origins to allow. Empty by default (no CORS headers); the Vite dev/preview proxy does not need it.
+- Review notes for partly confirmed lists now read "not fully supported: Zenith Partners (unsupported)" instead of showing a Python list.
 
 ## Limitations
 

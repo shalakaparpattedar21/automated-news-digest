@@ -183,3 +183,8 @@ Run: `python -m pytest` (Day 2 only: `python -m pytest tests/test_day2_*.py`).
 - Prompt-injection protection is a mitigation, not a guarantee.
 - Real Day 1 output must be produced with `--include-text`.
 - Day 3 (digest, API, storage) is not implemented.
+
+
+## Addendum: Gemini provider (live generation)
+
+`LLM_PROVIDER=gemini` (or just setting `GEMINI_API_KEY`) selects a `GeminiClient` that uses the public REST `models/{model}:generateContent` endpoint through the same httpx transport as the other adapters (no SDK dependency, mock-testable). Config: `GEMINI_API_KEY`, `GEMINI_MODEL` (required, no default), optional `GEMINI_THINKING_BUDGET`. JSON mode is `responseMimeType: application/json`; the system prompt goes in `systemInstruction`. The key is sent in the `x-goog-api-key` header, never in the URL, and error messages use only enumerated status codes, never response bodies. Errors: 401/403/`API_KEY_INVALID` give permanent `llm_auth_failed`; 429/5xx are transient and retried by the existing extractor with `retryDelay` honoured; blocked prompts/candidates give `llm_blocked`; empty/odd bodies give `llm_bad_response`. Token usage is reported only when the response has both `promptTokenCount` and `totalTokenCount`; output tokens are `total - prompt`, which includes thinking tokens (billed as output). Otherwise usage is `null` and cost stays `null`. Schema validation, repair attempts and grounding are unchanged. See [LIVE.md](LIVE.md).
